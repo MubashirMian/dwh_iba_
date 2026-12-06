@@ -150,6 +150,8 @@ services:
       - ./scripts:/opt/airflow/scripts
       - ./dbt:/opt/airflow/dbt
       - ./data:/opt/airflow/data
+      - ./sql:/opt/airflow/sql
+      - ./docs:/opt/airflow/docs
     depends_on:
       airflow-init:
         condition: service_completed_successfully
@@ -172,6 +174,8 @@ services:
       - ./scripts:/opt/airflow/scripts
       - ./dbt:/opt/airflow/dbt
       - ./data:/opt/airflow/data
+      - ./sql:/opt/airflow/sql
+      - ./docs:/opt/airflow/docs
     depends_on:
       airflow-init:
         condition: service_completed_successfully

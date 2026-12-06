@@ -1,0 +1,300 @@
+table _Measures
+	lineageTag: cf46eb6d-1caf-5c39-a51e-bdaffbe227ad
+
+	measure AvailableQuantityPacks_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[available_quantity_packs]), dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 52aee978-c026-5028-a803-cdbc5c0fc0fe
+
+	measure QuarantineQuantityPacks_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[quarantine_quantity_packs]), dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 3538b7fa-61ec-512d-9b83-26f8aab94b0b
+
+	measure DefaultIRMDate = ```
+			VAR MaxDt = CALCULATE(MAX(fact_inventory_snapshot[snapshot_date]), ALL(fact_inventory_snapshot))
+			RETURN MaxDt
+			```
+		formatString: Short Date
+		lineageTag: d07f0a34-d1c9-5021-add7-4862a851f592
+
+	measure StockoutRiskSKUs_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(agg_inventory_daily_health[stockout_risk_flag]), dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: c00cf759-af22-5124-9293-b7b0f7f20fda
+
+	measure OverstockSKUs_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(agg_inventory_daily_health[overstock_flag]), dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 045b1b57-183e-5784-a3b1-86d8643b2c88
+
+	measure AvgDaysOfCover_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(AVERAGE(agg_inventory_daily_health[days_of_cover]), dim_date[full_date] = LatestDate)
+			```
+		formatString: 0.0
+		lineageTag: 68c0a09b-819d-5279-9a4a-44d52600be6a
+
+	measure RecommendedReorderPacks_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(agg_inventory_daily_health[recommended_reorder_packs]), dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 942180a4-5110-5af2-ad4c-42a460def823
+
+	measure AtRiskExpiryPacks_Under30d = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[available_quantity_packs]), fact_inventory_snapshot[days_to_expiry] <= 30, dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 3dd9c20a-d7f5-51f1-9d21-75b8207117f0
+
+	measure AtRiskExpiryPacks_31to60d = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[available_quantity_packs]), fact_inventory_snapshot[days_to_expiry] > 30, fact_inventory_snapshot[days_to_expiry] <= 60, dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 3184345c-530e-5824-9076-5c6deac815a6
+
+	measure AtRiskExpiryPacks_61to90d = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[available_quantity_packs]), fact_inventory_snapshot[days_to_expiry] > 60, fact_inventory_snapshot[days_to_expiry] <= 90, dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 5e6d884e-b166-5a0e-b0a3-72aa64fad032
+
+	measure AtRiskExpiryPacks_Over90d = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[available_quantity_packs]), fact_inventory_snapshot[days_to_expiry] > 90, dim_date[full_date] = LatestDate)
+			```
+		formatString: #,##0
+		lineageTag: 9db2b74d-3a2f-559e-832f-371820e1cfde
+
+	measure AtRiskExpiryValue_90d_USD = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(SUM(fact_inventory_snapshot[at_risk_expiry_cogs_usd]), dim_date[full_date] = LatestDate)
+			```
+		formatString: $#,##0.00
+		lineageTag: 684512c3-74cf-5d53-a8f8-8e158adeee03
+
+	measure FEFOComplianceRatePct = ```
+			AVERAGE(fact_inventory_snapshot[fefo_compliance_flag])
+			```
+		formatString: 0.00%
+		lineageTag: 07132f2e-d032-555d-b03e-27eee6e94239
+
+	measure StockoutFlagRatePct = ```
+			AVERAGE(fact_inventory_snapshot[stockout_flag])
+			```
+		formatString: 0.00%
+		lineageTag: e2513133-1c23-52f3-ac36-64d1ec5ff6b4
+
+	measure ExpiredWastePacks_Flow = ```
+			SUM(fact_inventory_snapshot[expired_quantity_packs])
+			```
+		formatString: #,##0
+		lineageTag: 8908a8fd-31cc-5233-8626-dba61afc3882
+
+	measure DamagedPacks_Flow = ```
+			SUM(fact_inventory_snapshot[damaged_quantity_packs])
+			```
+		formatString: #,##0
+		lineageTag: 9b448e50-1bd6-58fe-af5d-f0e5fdd7d766
+
+	measure AvgDaysToExpiry_Snapshot = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(AVERAGE(fact_inventory_snapshot[days_to_expiry]), dim_date[full_date] = LatestDate)
+			```
+		formatString: 0.0
+		lineageTag: c04f5c46-a61a-5023-8a81-106f65be84c3
+
+	measure InboundOTIFPct = ```
+			AVERAGE(fact_shipment_line[otif_flag])
+			```
+		formatString: 0.00%
+		lineageTag: 06311e7c-e520-5e1b-8db6-075caf58e96f
+
+	measure AvgInboundLeadTimeDays = ```
+			AVERAGE(fact_shipment_line[actual_lead_time_days])
+			```
+		formatString: 0.0
+		lineageTag: 21a16489-15d2-501d-af95-ab2c089928f9
+
+	measure TotalFreightCostUSD = ```
+			SUM(fact_shipment_line[freight_cost_usd])
+			```
+		formatString: $#,##0.00
+		lineageTag: c7ce0307-31bd-5233-aabf-3e910eb1ea02
+
+	measure ManufacturingYieldPct = ```
+			DIVIDE(SUM(fact_manufacturing_batch[released_quantity_packs]), SUM(fact_manufacturing_batch[actual_quantity_packs]), 0)
+			```
+		formatString: 0.00%
+		lineageTag: 477fd504-bb1c-5a81-903c-363b3fbce592
+
+	measure ReleasedBatchesCount = ```
+			COUNTROWS(fact_manufacturing_batch)
+			```
+		formatString: #,##0
+		lineageTag: b2f6f14c-f646-568e-8946-b0fded778d90
+
+	measure Audit_SnapshotRows = ```
+			CALCULATE(COUNTROWS(fact_inventory_snapshot), REMOVEFILTERS())
+			```
+		formatString: #,##0
+		lineageTag: b59b8770-434e-543c-8624-9d857a481b4e
+
+	measure Audit_MfgBatches = ```
+			CALCULATE(COUNTROWS(fact_manufacturing_batch), REMOVEFILTERS())
+			```
+		formatString: #,##0
+		lineageTag: 21f263b9-0cb1-501b-a7d3-18b36556d2f7
+
+	measure Audit_ShipmentLines = ```
+			CALCULATE(COUNTROWS(fact_shipment_line), REMOVEFILTERS())
+			```
+		formatString: #,##0
+		lineageTag: 648ae26c-841e-52c7-8dbf-d748cb2c81e1
+
+	measure Audit_FEFOCompliancePct = ```
+			CALCULATE(AVERAGE(fact_inventory_snapshot[fefo_compliance_flag]), REMOVEFILTERS())
+			```
+		formatString: 0.00%
+		lineageTag: 7c232be3-d384-53c2-949b-1d463fa5d214
+
+	measure IRM_HeadlineInsight_Text = ```
+			VAR AsOfDt = FORMAT([DefaultIRMDate], "yyyy-MM-dd")
+			VAR StkRisk = [StockoutRiskSKUs_Snapshot]
+			VAR OverStk = [OverstockSKUs_Snapshot]
+			VAR Exp90 = [AtRiskExpiryValue_90d_USD]
+			VAR Fefo = [FEFOComplianceRatePct]
+			RETURN
+			    "As of " & AsOfDt & ": " & FORMAT(StkRisk, "#,##0") & " SKUs at stockout risk, " &
+			    FORMAT(OverStk, "#,##0") & " overstocked, " & FORMAT(Exp90, "$#,##0") &
+			    " COGS expiring <=90d, FEFO " & FORMAT(Fefo, "0.0%") & "."
+			```
+		lineageTag: 11111111-2222-3333-4444-555555555501
+
+	measure IRM_Action_Label = ```
+			VAR Stk = [StockoutRiskSKUs_Snapshot]
+			VAR Over = [OverstockSKUs_Snapshot]
+			VAR Exp30 = [AtRiskExpiryPacks_Under30d]
+			RETURN
+			    IF(Exp30 > 0, "EXPEDITE / FEFO",
+			        IF(Stk > 0, "REORDER NOW",
+			            IF(Over > 0, "TRANSFER / HOLD", "MONITOR")))
+			```
+		lineageTag: 11111111-2222-3333-4444-555555555502
+
+	measure Target_FEFO_Pct = 0.95
+		formatString: 0.0%
+		lineageTag: 11111111-2222-3333-4444-555555555503
+
+	measure Target_AtRisk90d_USD = 50000
+		formatString: $#,##0
+		lineageTag: 11111111-2222-3333-4444-555555555504
+
+	measure BinUtilizationPct = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			RETURN CALCULATE(
+			    DIVIDE(SUM(agg_inventory_daily_health[closing_quantity_packs]), SUM(agg_inventory_daily_health[allocated_bin_capacity_packs]), 0),
+			    dim_date[full_date] = LatestDate
+			)
+			```
+		formatString: 0.0%
+		lineageTag: 11111111-2222-3333-4444-555555555505
+
+	measure UrgencyScore = ([AtRiskExpiryPacks_Under30d] * 3) + ([StockoutRiskSKUs_Snapshot] * 100) + ([RecommendedReorderPacks_Snapshot] * 0.5)
+		formatString: #,##0
+		lineageTag: 11111111-2222-3333-4444-555555555506
+
+	measure FEFO_Prior7d = ```
+			VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate])
+			VAR PriorDt = LatestDate - 7
+			RETURN CALCULATE(AVERAGE(fact_inventory_snapshot[fefo_compliance_flag]), REMOVEFILTERS(dim_date), dim_date[full_date] = PriorDt)
+			```
+		formatString: 0.00%
+		lineageTag: 11111111-2222-3333-4444-555555555507
+
+	measure Breadcrumb_Text = ```
+			VAR Reg = IF(ISFILTERED(dim_warehouse[region]), SELECTEDVALUE(dim_warehouse[region], "Multi-Region"), "All Regions")
+			VAR Wh = IF(ISFILTERED(dim_warehouse[warehouse_name]), " > " & SELECTEDVALUE(dim_warehouse[warehouse_name], "Multi-WH"), "")
+			VAR Med = IF(ISFILTERED(dim_medicine[brand_name]), " > " & SELECTEDVALUE(dim_medicine[brand_name], "Multi-SKU"), "")
+			VAR Dt = FORMAT(IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultIRMDate]), "yyyy-MM-dd")
+			RETURN "Network > " & Reg & Wh & Med & "  |  Snapshot: " & Dt
+			```
+		lineageTag: 11111111-2222-3333-4444-555555555508
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: fedc152a-d835-50e0-9223-9f7033d7d12c
+		summarizeBy: none
+		sourceColumn: Column1
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				    Source
+
+	/// Status color for Stockout Risk KPI (#C0392B if > 0 else #2E8B6E)
+	measure Stockout_StatusColor = IF([StockoutRiskSKUs_Snapshot] > 0, "#C0392B", "#2E8B6E")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-status-stockout
+
+	/// Status color for Overstock KPI (#E08E0B if > 0 else #2E8B6E)
+	measure Overstock_StatusColor = IF([OverstockSKUs_Snapshot] > 0, "#E08E0B", "#2E8B6E")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-status-overstock
+
+	/// Status color for 90d Expiry Risk KPI (#C0392B if > Target else #2E8B6E)
+	measure Expiry90d_StatusColor = IF([AtRiskExpiryValue_90d_USD] > [Target_AtRisk90d_USD], "#C0392B", "#2E8B6E")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-status-expiry90d
+
+	/// Status color for FEFO Compliance KPI (#2E8B6E if >= Target else #C0392B)
+	measure FEFO_StatusColor = IF([FEFOComplianceRatePct] >= [Target_FEFO_Pct], "#2E8B6E", "#C0392B")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-status-fefo
+
+	/// Formatted variance vs 95% FEFO target with directional arrow
+	measure FEFO_Variance_Text =
+			VAR _diff = [FEFOComplianceRatePct] - [Target_FEFO_Pct]
+			VAR _arrow = IF(_diff >= 0, "▲ +", "▼ ")
+			RETURN _arrow & FORMAT(_diff, "0.0%") & " vs 95.0% target"
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-var-fefo
+
+	/// Formatted variance vs $50K 90d expiry target with directional arrow
+	measure Expiry90d_Variance_Text =
+			VAR _diff = [AtRiskExpiryValue_90d_USD] - [Target_AtRisk90d_USD]
+			VAR _arrow = IF(_diff > 0, "▲ +", "▼ ")
+			RETURN _arrow & FORMAT(_diff, "$#,##0") & " vs $50K target"
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-var-expiry90d
+
+	/// Help text explaining KPI definitions and targets
+	measure IRM_Help_Text = "KPIs: Stockout Risk (Cover < Safety Days, Target: 0) | Overstock (>2x Safety or >=85% Bin) | 90d Expiry Risk (COGS <=90d, Target <=$50K) | FEFO Compliance (Target >=95.0%)."
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-help-text
+
+	/// Dynamic 90d Expiry metric switched by MetricMode[Mode] (Value $ vs Quantity Packs)
+	measure SelectedMetric_Expiry90d =
+			IF(
+				SELECTEDVALUE(MetricMode[Mode], "Value ($)") = "Quantity (Packs)",
+				[AtRiskExpiryPacks_90d],
+				[AtRiskExpiryValue_90d_USD]
+			)
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-selected-expiry90d

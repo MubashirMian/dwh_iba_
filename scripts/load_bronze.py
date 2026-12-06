@@ -28,7 +28,7 @@ PUSHGATEWAY_URL = os.getenv("PUSHGATEWAY_URL", "pushgateway:9091")
 
 CONN_STR = f"host={POSTGRES_HOST} port={POSTGRES_PORT} dbname={POSTGRES_DB} user={POSTGRES_USER} password={POSTGRES_PASSWORD}"
 
-DATA_DIR = "/workspace/data/source"
+DATA_DIR = "/workspace/data/source" if os.path.exists("/workspace/data/source") else "/opt/airflow/data/source"
 
 FILE_TABLE_MAP = {
     "01_master_data.csv": "bronze.master_data",

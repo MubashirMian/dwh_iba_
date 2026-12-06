@@ -1,0 +1,115 @@
+table dim_date
+	lineageTag: 509881d9-eadc-5749-834e-e9e9010c51c5
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bb3811a-54ce-51a6-b6eb-4d5351a1b10e
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 83750db3-4bdb-5cec-84c4-13cbfc55c734
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 36385630-acab-5532-bd04-a8f65ecf4a4d
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e780ad35-857c-569d-a4dd-392f5ee52233
+		summarizeBy: none
+		sourceColumn: calendar_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		sortByColumn: month_number
+		lineageTag: a9c1c9a5-43e9-5b9a-a548-28f2ff65f3e5
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a1b07c6f-b146-5f7f-905f-c22afeee06f8
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: f7ef65e4-34e5-59ed-b638-10f29c37bb7e
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: 7970de4b-e8d6-5106-a01f-ca00619eb5c9
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend_flag
+		dataType: boolean
+		lineageTag: f7a3a8d0-092f-5222-95c0-49809872c035
+		summarizeBy: none
+		sourceColumn: is_weekend_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Time
+		lineageTag: c3333333-3333-3333-3333-333333333301
+
+		level Year
+			lineageTag: c3333333-3333-3333-3333-333333333302
+			column: calendar_year
+
+		level Quarter
+			lineageTag: c3333333-3333-3333-3333-333333333303
+			column: calendar_quarter
+
+		level Month
+			lineageTag: c3333333-3333-3333-3333-333333333304
+			column: month_name
+
+		level 'Snapshot Date'
+			lineageTag: c3333333-3333-3333-3333-333333333305
+			column: full_date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_date = Source{[Schema="gold",Item="dim_date"]}[Data]
+				in
+				    gold_dim_date
+
+	annotation PBI_ResultType = Table

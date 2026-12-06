@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c_expiry_buckets",
+  "position": {
+    "x": 876,
+    "y": 436,
+    "z": 2000,
+    "height": 272,
+    "width": 388,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "storage_band"
+                }
+              },
+              "queryRef": "dim_medicine.storage_band",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AtRiskExpiryPacks_Under30d"
+                }
+              },
+              "queryRef": "_Measures.AtRiskExpiryPacks_Under30d",
+              "displayName": "<=30d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AtRiskExpiryPacks_31to60d"
+                }
+              },
+              "queryRef": "_Measures.AtRiskExpiryPacks_31to60d",
+              "displayName": "31-60d"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AtRiskExpiryPacks_61to90d"
+                }
+              },
+              "queryRef": "_Measures.AtRiskExpiryPacks_61to90d",
+              "displayName": "61-90d"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expiring Packs (30 / 60 / 90 Days)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stacked 30, 60, and 90-day near-expiry stock by storage band.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

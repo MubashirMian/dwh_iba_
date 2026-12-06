@@ -1,0 +1,46 @@
+table dim_carrier
+	lineageTag: 455ab59b-78f9-56d1-94e7-f58cd8076a11
+
+	column carrier_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 0016fe79-4d33-534d-b891-95064bedfec2
+		summarizeBy: none
+		sourceColumn: carrier_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_id
+		dataType: string
+		lineageTag: 8c60130d-c5f1-593a-a66e-bf2f102123e2
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_name
+		dataType: string
+		lineageTag: 1892ba60-a8df-5c2e-b32d-28119ae746ee
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column transport_mode
+		dataType: string
+		lineageTag: 4fa237a4-771f-54ef-93ce-44b50c7f28e6
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_carrier = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_carrier = Source{[Schema="gold",Item="dim_carrier"]}[Data]
+				in
+				    gold_dim_carrier
+
+	annotation PBI_ResultType = Table

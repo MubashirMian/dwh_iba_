@@ -34,6 +34,28 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: region
+        data_tests:
+          - accepted_values:
+              values: ['Northeast', 'Midwest', 'South', 'West']
+
+  - name: dim_plant
+    columns:
+      - name: plant_sk
+        data_tests:
+          - unique
+          - not_null
+      - name: plant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_carrier
+    columns:
+      - name: carrier_sk
+        data_tests:
+          - unique
+          - not_null
 
   - name: dim_sales_profile
     columns:
@@ -82,3 +104,69 @@ models:
           - relationships:
               to: ref('dim_medicine')
               field: medicine_sk
+      - name: warehouse_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_warehouse')
+              field: warehouse_sk
+
+  - name: fact_manufacturing_batch
+    columns:
+      - name: production_batch_id
+        data_tests:
+          - unique
+          - not_null
+      - name: medicine_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_medicine')
+              field: medicine_sk
+      - name: plant_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_plant')
+              field: plant_sk
+
+  - name: fact_shipment_line
+    columns:
+      - name: shipment_line_pk
+        data_tests:
+          - unique
+          - not_null
+      - name: medicine_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_medicine')
+              field: medicine_sk
+      - name: warehouse_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_warehouse')
+              field: warehouse_sk
+      - name: plant_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_plant')
+              field: plant_sk
+      - name: carrier_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_carrier')
+              field: carrier_sk
+
+  - name: agg_inventory_daily_health
+    columns:
+      - name: health_pk
+        data_tests:
+          - unique
+          - not_null
+      - name: medicine_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_medicine')
+              field: medicine_sk
+      - name: warehouse_sk
+        data_tests:
+          - relationships:
+              to: ref('dim_warehouse')
+              field: warehouse_sk

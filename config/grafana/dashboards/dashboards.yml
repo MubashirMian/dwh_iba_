@@ -1,12 +1,22 @@
 apiVersion: 1
 
 providers:
-  - name: 'Pharma DWH Suite'
+  - name: 'Pharma DWH - SDI'
     orgId: 1
-    folder: 'Pharma DWH Platform'
+    folder: 'Pharma DWH - SDI'
     type: file
     disableDeletion: false
     updateIntervalSeconds: 10
     allowUiUpdates: true
     options:
-      path: /etc/grafana/provisioning/dashboards
+      path: /etc/grafana/provisioning/dashboards/sdi
+
+  - name: 'Pharma DWH - IRM (Inventory)'
+    orgId: 1
+    folder: 'Pharma DWH - IRM (Inventory)'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/irm

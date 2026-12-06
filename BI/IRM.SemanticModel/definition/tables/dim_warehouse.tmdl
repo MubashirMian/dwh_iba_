@@ -1,0 +1,90 @@
+table dim_warehouse
+	lineageTag: 795d7cf3-ad4c-54fd-b54c-0f4087e51915
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 63439573-1012-5019-89d2-cebed37f3198
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 0c343ec7-54c0-506f-8f48-af66440afc95
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_name
+		dataType: string
+		lineageTag: c170ece7-253b-527a-8437-d7715fc83def
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_gln
+		dataType: string
+		lineageTag: 39d42c22-e7bf-50c8-b71d-d88b92b34852
+		summarizeBy: none
+		sourceColumn: warehouse_gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 19829340-dd7a-50e8-be4e-47888d30c065
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 2a3850f9-94f6-5cc8-8b0c-41d29a32cbdc
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 5e66f217-3d4d-5ec4-907b-8782a7690bc5
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_total_capacity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 291e6f31-2658-5a5e-903e-64efaa4011be
+		summarizeBy: none
+		sourceColumn: warehouse_total_capacity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Geography
+		lineageTag: a1111111-1111-1111-1111-111111111101
+
+		level Region
+			lineageTag: a1111111-1111-1111-1111-111111111102
+			column: region
+
+		level Warehouse
+			lineageTag: a1111111-1111-1111-1111-111111111103
+			column: warehouse_name
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_warehouse = Source{[Schema="gold",Item="dim_warehouse"]}[Data]
+				in
+				    gold_dim_warehouse
+
+	annotation PBI_ResultType = Table

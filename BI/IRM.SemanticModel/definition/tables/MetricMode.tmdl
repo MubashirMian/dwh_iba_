@@ -1,0 +1,19 @@
+table MetricMode
+	lineageTag: irm-tbl-metric-mode
+
+	column Mode
+		dataType: string
+		lineageTag: irm-col-metric-mode
+		summarizeBy: none
+		sourceColumn: Mode
+
+	partition MetricMode = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"Mode", STRING,
+					{
+						{"Value ($)"},
+						{"Quantity (Packs)"}
+					}
+				)

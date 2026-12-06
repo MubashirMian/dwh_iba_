@@ -1,0 +1,303 @@
+table agg_inventory_daily_health
+	lineageTag: 9c48ea9b-c272-5655-b78d-df7729426a33
+
+	column health_pk
+		dataType: string
+		lineageTag: 046b0dc3-de95-56a5-a586-befa1fae49b6
+		summarizeBy: none
+		sourceColumn: health_pk
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0930dd01-6072-56c2-bca7-901ff8d036d3
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ecc80352-75c1-52ab-b38f-43227f34e16b
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: c9ff4e75-5629-5bb6-bcf4-3802ca637201
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 680763ec-c7bb-537d-a6e5-727afd81b874
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_lot_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2353fb43-23e8-5013-8d23-a18713a1c3f1
+		summarizeBy: none
+		sourceColumn: active_lot_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b611b5c-504c-5b2a-9832-49835b699768
+		summarizeBy: none
+		sourceColumn: available_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserved_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: b8b58a5c-1154-5c17-9375-e476f63987f9
+		summarizeBy: none
+		sourceColumn: reserved_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarantine_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cecc6ac-4053-5751-b4ec-851ee1e8644e
+		summarizeBy: none
+		sourceColumn: quarantine_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column closing_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c4cc363-27ba-5906-9159-b34a9599be3f
+		summarizeBy: none
+		sourceColumn: closing_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a80cac1-6014-5632-8769-43a96de5ee9e
+		summarizeBy: none
+		sourceColumn: shipped_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column expired_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: de290668-f825-5c59-a7b1-b494c525389f
+		summarizeBy: none
+		sourceColumn: expired_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column damaged_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 26c05b65-6bd6-57d6-8459-380bce1032c9
+		summarizeBy: none
+		sourceColumn: damaged_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column allocated_bin_capacity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 83b532c0-7d2e-5123-8785-d8be4c17a232
+		summarizeBy: none
+		sourceColumn: allocated_bin_capacity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin_utilization_pct
+		dataType: double
+		lineageTag: 0ac8bf31-dfb2-5516-9a40-7f73a27a7d76
+		summarizeBy: none
+		sourceColumn: bin_utilization_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_daily_shipped_30d
+		dataType: double
+		lineageTag: b95e4513-a61c-5a35-af6a-68364d1ec2ba
+		summarizeBy: none
+		sourceColumn: avg_daily_shipped_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column safety_stock_days
+		dataType: int64
+		formatString: 0
+		lineageTag: daf64611-77e3-5eef-b43a-b88d04dfdda0
+		summarizeBy: none
+		sourceColumn: safety_stock_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_of_cover
+		dataType: double
+		lineageTag: 6b6f615e-5adc-5a85-ab85-9cc5c8dc4914
+		summarizeBy: none
+		sourceColumn: days_of_cover
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_lot_count
+		dataType: int64
+		formatString: 0
+		lineageTag: eb7f30e6-c178-588d-b4a6-1c44a7088275
+		summarizeBy: none
+		sourceColumn: stockout_lot_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fefo_compliant_lot_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4060041f-046d-57f9-9338-19b490634fb3
+		summarizeBy: none
+		sourceColumn: fefo_compliant_lot_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fefo_compliance_pct
+		dataType: double
+		lineageTag: 117c821f-f920-59d3-bec7-b6fb12825577
+		summarizeBy: none
+		sourceColumn: fefo_compliance_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_risk_le30d_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 78dd4a5b-e5df-5967-96f5-8f9e1011998c
+		summarizeBy: none
+		sourceColumn: expiry_risk_le30d_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_risk_31to60d_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 36dd4e23-cc0d-54df-871b-00f477d30527
+		summarizeBy: none
+		sourceColumn: expiry_risk_31to60d_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_risk_61to90d_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: b6530441-a8f9-5d82-93ec-418b816f1037
+		summarizeBy: none
+		sourceColumn: expiry_risk_61to90d_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column expiry_safe_gt90d_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: b41afe08-637f-503e-be7c-8637a095c2b3
+		summarizeBy: none
+		sourceColumn: expiry_safe_gt90d_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column at_risk_90d_cogs_usd
+		dataType: double
+		lineageTag: 72c8bec1-70de-520e-99b7-bd7d3aea99f0
+		summarizeBy: none
+		sourceColumn: at_risk_90d_cogs_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column at_risk_30d_cogs_usd
+		dataType: double
+		lineageTag: de17acac-1fa0-5f23-b40b-a99c77958614
+		summarizeBy: none
+		sourceColumn: at_risk_30d_cogs_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_hand_inventory_cogs_usd
+		dataType: double
+		lineageTag: 12d790bf-cbf1-5afb-8693-051cc280d510
+		summarizeBy: none
+		sourceColumn: on_hand_inventory_cogs_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_days_to_expiry
+		dataType: int64
+		formatString: 0
+		lineageTag: 14d2649d-b6a1-5ee2-bedf-58bcea098578
+		summarizeBy: none
+		sourceColumn: min_days_to_expiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_days_to_expiry
+		dataType: double
+		lineageTag: 1be731ff-95cb-576a-b960-fc61484474e3
+		summarizeBy: none
+		sourceColumn: avg_days_to_expiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_risk_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4284dbe8-7185-56da-b0f4-1acb0fd9a39c
+		summarizeBy: none
+		sourceColumn: stockout_risk_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column overstock_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a8458d-ec44-5f37-b737-404f0b9d48eb
+		summarizeBy: none
+		sourceColumn: overstock_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_reorder_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 90714987-5bf2-5b7d-9c02-2565add6232a
+		summarizeBy: none
+		sourceColumn: recommended_reorder_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_inventory_daily_health = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_agg_inventory_daily_health = Source{[Schema="gold",Item="agg_inventory_daily_health"]}[Data]
+				in
+				    gold_agg_inventory_daily_health
+
+	annotation PBI_ResultType = Table
