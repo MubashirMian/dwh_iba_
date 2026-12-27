@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "c_expiry_buckets",
   "position": {
-    "x": 876,
-    "y": 436,
+    "x": 646,
+    "y": 440,
     "z": 2000,
-    "height": 272,
-    "width": 388,
+    "height": 268,
+    "width": 618,
     "tabOrder": 2000
   },
   "visual": {
@@ -79,6 +79,34 @@
         }
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -93,7 +121,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Expiring Packs (30 / 60 / 90 Days)'"
+                  "Value": "'Expiring Packs by Storage Band (30 / 60 / 90 Days)'"
                 }
               }
             },

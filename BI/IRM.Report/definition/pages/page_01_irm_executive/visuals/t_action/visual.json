@@ -3,10 +3,10 @@
   "name": "t_action",
   "position": {
     "x": 16,
-    "y": 436,
+    "y": 440,
     "z": 1900,
-    "height": 272,
-    "width": 848,
+    "height": 268,
+    "width": 618,
     "tabOrder": 1900
   },
   "visual": {
@@ -51,39 +51,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "AvailableQuantityPacks_Snapshot"
-                }
-              },
-              "queryRef": "_Measures.AvailableQuantityPacks_Snapshot",
-              "displayName": "Available"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "AvgDaysOfCover_Snapshot"
                 }
               },
               "queryRef": "_Measures.AvgDaysOfCover_Snapshot",
-              "displayName": "Cover (d)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "BinUtilizationPct"
-                }
-              },
-              "queryRef": "_Measures.BinUtilizationPct",
-              "displayName": "Bin %"
+              "displayName": "Cover"
             },
             {
               "field": {
@@ -97,7 +69,7 @@
                 }
               },
               "queryRef": "_Measures.AtRiskExpiryValue_90d_USD",
-              "displayName": "Expiry Risk $"
+              "displayName": "Expiry $"
             },
             {
               "field": {

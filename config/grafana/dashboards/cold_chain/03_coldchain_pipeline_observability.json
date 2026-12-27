@@ -1,0 +1,98 @@
+{
+  "uid": "cc-pipeline-observability",
+  "title": "Cold Chain 03 - Pipeline, Latency & Ingestion Observability",
+  "tags": ["pharma", "cold_chain", "observability", "pipeline"],
+  "editable": true,
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Bronze Raw IoT Readings",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "#8B5CF6"}}},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT COUNT(*) AS raw_iot_rows FROM bronze.iot_streaming_data;"
+      }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Live Streamed Micro-Batch Rows",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "#EC4899"}}},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT COUNT(*) AS live_rows FROM bronze.iot_streaming_data WHERE _source_file = 'live_stream_microbatch';"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Late-Arrival Sensor Readings",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "fieldConfig": {"defaults": {"unit": "short", "color": {"mode": "fixed", "fixedColor": "#F59E0B"}}},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT COALESCE(SUM(late_arrival_count), 0) AS late_arrivals FROM gold.fact_iot_telemetry_hourly;"
+      }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Latest Telemetry Event (UTC)",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "fieldConfig": {"defaults": {"color": {"mode": "fixed", "fixedColor": "#10B981"}}},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT TO_CHAR(MAX(event_hour) AT TIME ZONE 'UTC', 'DD/MM/YY HH24:MI') AS latest_utc FROM gold.fact_iot_telemetry_hourly;"
+      }]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Recent Hourly Telemetry Ingestion & Latency",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 0, "y": 4, "w": 12, "h": 8},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT TO_CHAR(event_hour AT TIME ZONE 'UTC', 'DD/MM/YY HH24:MI') AS event_hour_utc, asset_type, SUM(reading_count) AS readings, SUM(excursion_count) AS excursions, ROUND(AVG(avg_latency_seconds)::numeric, 1) AS avg_latency_s, SUM(late_arrival_count) AS late_arrivals FROM gold.fact_iot_telemetry_hourly GROUP BY event_hour, asset_type ORDER BY event_hour DESC LIMIT 20;"
+      }]
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Bronze Load Manifest (IoT Streaming)",
+      "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+      "gridPos": {"x": 12, "y": 4, "w": 12, "h": 8},
+      "targets": [{
+        "refId": "A",
+        "datasource": {"type": "postgres", "uid": "PostgreSQL-DWH"},
+        "format": "table",
+        "rawQuery": true,
+        "rawSql": "SELECT load_id, target_table, row_count, status, TO_CHAR(loaded_at AT TIME ZONE 'UTC', 'DD/MM/YY HH24:MI') AS loaded_utc FROM bronze.load_manifest WHERE target_table = 'bronze.iot_streaming_data' ORDER BY loaded_at DESC LIMIT 15;"
+      }]
+    }
+  ]
+}

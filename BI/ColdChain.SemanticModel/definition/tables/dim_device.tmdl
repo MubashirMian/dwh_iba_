@@ -1,0 +1,48 @@
+table dim_device
+	lineageTag: cc-tbl-dim-device
+
+	column device_sk
+		dataType: int64
+		isKey
+		lineageTag: cc-col-device-sk
+		summarizeBy: none
+		sourceColumn: device_sk
+
+	column device_id
+		dataType: string
+		lineageTag: cc-col-device-id
+		summarizeBy: none
+		sourceColumn: device_id
+
+	column device_type
+		dataType: string
+		lineageTag: cc-col-device-type
+		summarizeBy: none
+		sourceColumn: device_type
+
+	column asset_type
+		dataType: string
+		lineageTag: cc-col-asset-type
+		summarizeBy: none
+		sourceColumn: asset_type
+
+	column storage_zone_id
+		dataType: string
+		lineageTag: cc-col-zone-id
+		summarizeBy: none
+		sourceColumn: storage_zone_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: cc-col-dev-wh-id
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	partition dim_device = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_device = Source{[Schema="gold",Item="dim_device"]}[Data]
+				in
+				    gold_dim_device

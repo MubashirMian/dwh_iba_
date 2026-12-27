@@ -1,0 +1,182 @@
+table fact_pharm_sales
+	lineageTag: 431c21db-622a-4500-9522-e343a6741863
+
+	column sales_transaction_id
+		dataType: string
+		lineageTag: 013e4eff-d6f5-4519-80c7-99f747a432d2
+		summarizeBy: none
+		sourceColumn: sales_transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d3d687f-fa6a-4263-9e69-df973273f965
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 01dfc4a7-cc81-4679-939b-e040a3c993ae
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 31376e49-5d7b-4590-a05a-353abcd11476
+		summarizeBy: none
+		sourceColumn: facility_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: b36fd93d-af88-4dab-b345-cc899b153a43
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_profile_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f714c73b-faed-434e-b354-0e0349812325
+		summarizeBy: none
+		sourceColumn: sales_profile_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_lot_id
+		dataType: string
+		lineageTag: 0500cb74-78fe-436f-a664-5d9ba9c8954d
+		summarizeBy: none
+		sourceColumn: warehouse_lot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column production_batch_id
+		dataType: string
+		lineageTag: 10a4c37d-5002-43c3-badf-7e42a0e19800
+		summarizeBy: none
+		sourceColumn: production_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity_sold_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: c3c7064f-099f-4e8d-8d81-af904ee2de21
+		summarizeBy: sum
+		sourceColumn: quantity_sold_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_retail_price_usd
+		dataType: double
+		lineageTag: 37f1a4e8-9b2c-483f-9406-4e19a12d7622
+		summarizeBy: sum
+		sourceColumn: unit_retail_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_sales_amount_usd
+		dataType: double
+		lineageTag: 8c46c93b-c7e7-4380-9930-558f9751d018
+		summarizeBy: sum
+		sourceColumn: gross_sales_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount_usd
+		dataType: double
+		lineageTag: cf256cfd-837b-4683-895d-8eeef2bb05b9
+		summarizeBy: sum
+		sourceColumn: discount_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales_amount_usd
+		dataType: double
+		lineageTag: bb33a1d9-9488-4213-89bd-93f602b8a9c6
+		summarizeBy: sum
+		sourceColumn: net_sales_amount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_tax_usd
+		dataType: double
+		lineageTag: 84295aa6-0273-429c-9cbe-47c409a00d3b
+		summarizeBy: sum
+		sourceColumn: sales_tax_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_goods_sold_usd
+		dataType: double
+		lineageTag: 1697a7f8-8b6b-452b-95f4-e06753cb8b8d
+		summarizeBy: sum
+		sourceColumn: cost_of_goods_sold_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_margin_usd
+		dataType: double
+		lineageTag: f3d35281-5efb-40c1-8c60-8ff3d67b9568
+		summarizeBy: sum
+		sourceColumn: gross_margin_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column returned_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: f36b982f-0a04-4031-a650-102cc88358ab
+		summarizeBy: sum
+		sourceColumn: returned_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_to_expiry_at_sale
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d36d109-0e99-4bdc-a245-2b8513b67588
+		summarizeBy: sum
+		sourceColumn: days_to_expiry_at_sale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_pharm_sales = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_fact_pharm_sales = Source{[Schema="gold",Item="fact_pharm_sales"]}[Data]
+				in
+				    gold_fact_pharm_sales
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

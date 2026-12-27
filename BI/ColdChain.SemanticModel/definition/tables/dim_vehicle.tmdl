@@ -1,0 +1,42 @@
+table dim_vehicle
+	lineageTag: cc-tbl-dim-vehicle
+
+	column vehicle_sk
+		dataType: int64
+		isKey
+		lineageTag: cc-col-vehicle-sk
+		summarizeBy: none
+		sourceColumn: vehicle_sk
+
+	column device_id
+		dataType: string
+		lineageTag: cc-col-veh-device-id
+		summarizeBy: none
+		sourceColumn: device_id
+
+	column shipment_id
+		dataType: string
+		lineageTag: cc-col-veh-ship-id
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+	column carrier_name
+		dataType: string
+		lineageTag: cc-col-veh-carrier
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column transport_mode
+		dataType: string
+		lineageTag: cc-col-veh-mode
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+	partition dim_vehicle = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_vehicle = Source{[Schema="gold",Item="dim_vehicle"]}[Data]
+				in
+				    gold_dim_vehicle

@@ -1,0 +1,229 @@
+table dim_medicine
+	lineageTag: 90744234-90ca-41ff-a417-6cc17e4e0568
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: cc4a9d19-76bb-457b-bbf2-a0ab53bcce8f
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_id
+		dataType: string
+		lineageTag: adc0b01f-9f90-4322-805f-c04365de25a2
+		summarizeBy: none
+		sourceColumn: medicine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column internal_sku
+		dataType: string
+		lineageTag: b746fad5-2b07-421e-ad9a-7786cb375b3b
+		summarizeBy: none
+		sourceColumn: internal_sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column gtin14
+		dataType: string
+		lineageTag: 048f237d-3de9-458b-921b-e8de7dbb02ab
+		summarizeBy: none
+		sourceColumn: gtin14
+
+		annotation SummarizationSetBy = Automatic
+
+	column generic_name
+		dataType: string
+		lineageTag: db3c9ff4-650c-4f9c-9e0a-25abb8ecf87f
+		summarizeBy: none
+		sourceColumn: generic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_name
+		dataType: string
+		lineageTag: 7ebf1299-ae89-4e73-a985-3abded52e891
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column disease_category
+		dataType: string
+		lineageTag: 0a4c41f8-783f-4ee8-ae78-bb7983be6671
+		summarizeBy: none
+		sourceColumn: disease_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd10_category
+		dataType: string
+		lineageTag: 1461a124-dc02-4dfe-ba71-a4b3345effdf
+		summarizeBy: none
+		sourceColumn: icd10_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column atc_code
+		dataType: string
+		lineageTag: b568ccca-4e8d-4e0c-a771-94ef71058e81
+		summarizeBy: none
+		sourceColumn: atc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column therapeutic_class
+		dataType: string
+		lineageTag: 9d63d688-3cba-4a0d-b499-a8a1541faf66
+		summarizeBy: none
+		sourceColumn: therapeutic_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosage_form
+		dataType: string
+		lineageTag: 67f1772c-e36b-4c14-b1df-ea4071d3d8a7
+		summarizeBy: none
+		sourceColumn: dosage_form
+
+		annotation SummarizationSetBy = Automatic
+
+	column strength
+		dataType: string
+		lineageTag: 5e254138-8458-4adc-b2e7-c98b20205943
+		summarizeBy: none
+		sourceColumn: strength
+
+		annotation SummarizationSetBy = Automatic
+
+	column wholesale_price_usd
+		dataType: double
+		lineageTag: 561c6db9-ee37-48ff-8267-f709e5e769a2
+		summarizeBy: sum
+		sourceColumn: wholesale_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recommended_retail_price_usd
+		dataType: double
+		lineageTag: 080188dc-ebf5-4aed-a041-7fb3b9527240
+		summarizeBy: sum
+		sourceColumn: recommended_retail_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_manufacturing_cost_usd
+		dataType: double
+		lineageTag: fa0eff32-042c-41d5-8c0a-113fef639b64
+		summarizeBy: sum
+		sourceColumn: unit_manufacturing_cost_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column storage_min_temp_c
+		dataType: double
+		lineageTag: 7782fa84-f763-418f-82cd-a707de1334e0
+		summarizeBy: sum
+		sourceColumn: storage_min_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column storage_max_temp_c
+		dataType: double
+		lineageTag: 836279ab-aa73-4ec4-bcef-386b84f49b96
+		summarizeBy: sum
+		sourceColumn: storage_max_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column storage_band = ```
+			IF(
+				dim_medicine[storage_min_temp_c] = 2,
+				"2°C to 8°C (Cold-Chain)",
+				"15°C to 25°C (Controlled Room)"
+			)
+			```
+		dataType: string
+		lineageTag: 4d284a8e-28be-4d1a-9654-71239845781a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_months
+		dataType: int64
+		formatString: 0
+		lineageTag: c874005a-e8ed-4eb9-8b15-49767b4d8f86
+		summarizeBy: sum
+		sourceColumn: shelf_life_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 32352c3e-ace3-444e-ab7f-ee6a85478b61
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		variation Variation
+			isDefault
+			relationship: 0b34b998-efec-404c-9dfc-6d92484f4772
+			defaultHierarchy: LocalDateTable_a9c17b5c-efbc-4b73-b6a1-3325a2ce8192.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2563a1fa-6bd7-4d94-bac1-b8447ac6971b
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		variation Variation
+			isDefault
+			relationship: e5e179da-8046-45e2-b890-b937a485d3a7
+			defaultHierarchy: LocalDateTable_3888bc36-2472-4996-a234-3caa0d28c338.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 44e29014-8f3d-4ae0-9430-264cf2b76af7
+		summarizeBy: none
+		sourceColumn: is_current_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_medicine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_medicine = Source{[Schema="gold",Item="dim_medicine"]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(gold_dim_medicine, each true)
+				in
+				    #"Filtered Rows"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

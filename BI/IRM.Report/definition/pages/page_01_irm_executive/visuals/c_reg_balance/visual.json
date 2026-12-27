@@ -3,10 +3,10 @@
   "name": "c_reg_balance",
   "position": {
     "x": 16,
-    "y": 200,
+    "y": 204,
     "z": 1700,
     "height": 224,
-    "width": 640,
+    "width": 618,
     "tabOrder": 1700
   },
   "visual": {
@@ -45,7 +45,7 @@
                 }
               },
               "queryRef": "_Measures.StockoutRiskSKUs_Snapshot",
-              "displayName": "Stockout Risk SKUs"
+              "displayName": "Stockout Risk"
             },
             {
               "field": {
@@ -59,11 +59,39 @@
                 }
               },
               "queryRef": "_Measures.OverstockSKUs_Snapshot",
-              "displayName": "Overstocked SKUs"
+              "displayName": "Overstocked"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -79,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stockout vs Overstock by Region'"
+                  "Value": "'Stockout vs Overstock by Region (Purple: Stockout | Pink: Overstock)'"
                 }
               }
             },

@@ -170,3 +170,43 @@ models:
           - relationships:
               to: ref('dim_warehouse')
               field: warehouse_sk
+
+  - name: dim_device
+    description: "IoT sensor device dimension for warehouse zones and in-transit shipments."
+    columns:
+      - name: device_sk
+        tests:
+          - unique
+          - not_null
+      - name: device_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_vehicle
+    description: "In-transit cold-chain vehicle and shipment asset dimension."
+    columns:
+      - name: vehicle_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_iot_telemetry_hourly
+    description: "Hourly thermal exposure and excursion fact at (event_hour, device_sk) grain."
+    columns:
+      - name: telemetry_hour_pk
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: device_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_device')
+              field: device_sk

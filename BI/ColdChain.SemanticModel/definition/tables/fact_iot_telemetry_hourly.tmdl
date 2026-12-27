@@ -1,0 +1,108 @@
+table fact_iot_telemetry_hourly
+	lineageTag: cc-tbl-fact-iot
+
+	column telemetry_hour_pk
+		dataType: string
+		isKey
+		lineageTag: cc-col-iot-pk
+		summarizeBy: none
+		sourceColumn: telemetry_hour_pk
+
+	column event_hour
+		dataType: dateTime
+		lineageTag: cc-col-event-hour
+		summarizeBy: none
+		sourceColumn: event_hour
+
+	column date_key
+		dataType: int64
+		lineageTag: cc-col-iot-date-key
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column device_sk
+		dataType: int64
+		lineageTag: cc-col-iot-device-sk
+		summarizeBy: none
+		sourceColumn: device_sk
+
+	column warehouse_sk
+		dataType: int64
+		lineageTag: cc-col-iot-wh-sk
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+	column vehicle_sk
+		dataType: int64
+		lineageTag: cc-col-iot-veh-sk
+		summarizeBy: none
+		sourceColumn: vehicle_sk
+
+	column carrier_sk
+		dataType: int64
+		lineageTag: cc-col-iot-car-sk
+		summarizeBy: none
+		sourceColumn: carrier_sk
+
+	column asset_type
+		dataType: string
+		lineageTag: cc-col-iot-asset
+		summarizeBy: none
+		sourceColumn: asset_type
+
+	column storage_zone_id
+		dataType: string
+		lineageTag: cc-col-iot-zone
+		summarizeBy: none
+		sourceColumn: storage_zone_id
+
+	column reading_count
+		dataType: int64
+		lineageTag: cc-col-iot-reads
+		summarizeBy: sum
+		sourceColumn: reading_count
+
+	column avg_temp_c
+		dataType: double
+		lineageTag: cc-col-iot-avgtemp
+		summarizeBy: average
+		sourceColumn: avg_temp_c
+
+	column max_temp_c
+		dataType: double
+		lineageTag: cc-col-iot-maxtemp
+		summarizeBy: max
+		sourceColumn: max_temp_c
+
+	column temp_breach_count
+		dataType: int64
+		lineageTag: cc-col-iot-tbreach
+		summarizeBy: sum
+		sourceColumn: temp_breach_count
+
+	column humidity_breach_count
+		dataType: int64
+		lineageTag: cc-col-iot-hbreach
+		summarizeBy: sum
+		sourceColumn: humidity_breach_count
+
+	column excursion_count
+		dataType: int64
+		lineageTag: cc-col-iot-exc
+		summarizeBy: sum
+		sourceColumn: excursion_count
+
+	column avg_latency_seconds
+		dataType: double
+		lineageTag: cc-col-iot-lat
+		summarizeBy: average
+		sourceColumn: avg_latency_seconds
+
+	partition fact_iot_telemetry_hourly = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_fact_iot_telemetry_hourly = Source{[Schema="gold",Item="fact_iot_telemetry_hourly"]}[Data]
+				in
+				    gold_fact_iot_telemetry_hourly

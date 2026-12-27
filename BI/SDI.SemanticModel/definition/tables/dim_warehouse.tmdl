@@ -1,0 +1,57 @@
+table dim_warehouse
+	lineageTag: 2bdd9f8f-75ca-48ee-bb28-bfd9ec25760f
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ef388c5-d86f-4c2a-9402-251de9287e16
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 4dc953ea-6a14-4b98-a4b4-89dba785ccd5
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_name
+		dataType: string
+		lineageTag: bb77474b-d49a-4e4b-9821-e853c6f66a36
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_gln
+		dataType: string
+		lineageTag: 8a37263d-8382-464b-8b68-1ad2a2188197
+		summarizeBy: none
+		sourceColumn: warehouse_gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 3ae8b421-a296-4379-8d18-984db39bc81c
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_warehouse = Source{[Schema="gold",Item="dim_warehouse"]}[Data]
+				in
+				    gold_dim_warehouse
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

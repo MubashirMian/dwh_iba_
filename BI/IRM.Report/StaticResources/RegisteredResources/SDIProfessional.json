@@ -1,24 +1,24 @@
 {
   "name": "SDI Professional",
   "dataColors": [
-    "#1B3A5C",
-    "#8FA9C4",
-    "#C0392B",
+    "#5B21B6",
+    "#EC4899",
+    "#DC2626",
     "#E08E0B",
-    "#2E8B6E",
+    "#059669",
     "#5B7C99",
     "#B8C7D9",
     "#7A8B99"
   ],
   "background": "#FFFFFF",
   "foreground": "#1F2933",
-  "tableAccent": "#1B3A5C",
-  "good": "#2E8B6E",
+  "tableAccent": "#5B21B6",
+  "good": "#059669",
   "neutral": "#E08E0B",
-  "bad": "#C0392B",
-  "maximum": "#1B3A5C",
+  "bad": "#DC2626",
+  "maximum": "#5B21B6",
   "center": "#E08E0B",
-  "minimum": "#C0392B",
+  "minimum": "#DC2626",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
@@ -33,7 +33,7 @@
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 28,
-      "color": "#1B3A5C"
+      "color": "#5B21B6"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
@@ -48,7 +48,7 @@
           {
             "color": {
               "solid": {
-                "color": "#F3F5F8"
+                "color": "#FAF5FF"
               }
             },
             "transparency": 0
@@ -131,7 +131,7 @@
             "fontFamily": "Segoe UI Semibold",
             "color": {
               "solid": {
-                "color": "#1B3A5C"
+                "color": "#5B21B6"
               }
             }
           }
@@ -154,7 +154,7 @@
             },
             "backColor": {
               "solid": {
-                "color": "#1B3A5C"
+                "color": "#5B21B6"
               }
             },
             "fontFamily": "Segoe UI Semibold",
@@ -176,7 +176,7 @@
             },
             "backColorSecondary": {
               "solid": {
-                "color": "#F3F5F8"
+                "color": "#FAF5FF"
               }
             }
           }
@@ -185,7 +185,7 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#1B3A5C"
+                "color": "#5B21B6"
               }
             },
             "backColor": {

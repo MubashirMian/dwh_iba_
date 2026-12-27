@@ -5,8 +5,8 @@
     "x": 16,
     "y": 12,
     "z": 1000,
-    "height": 72,
-    "width": 848,
+    "height": 64,
+    "width": 664,
     "tabOrder": 1000
   },
   "visual": {
@@ -46,7 +46,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'INVENTORY, EXPIRY & REPLENISHMENT  |  EXECUTIVE SUMMARY'"
+                  "Value": "'INVENTORY & EXPIRY PERFORMANCE'"
                 }
               }
             },
@@ -55,7 +55,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A9BCD0'"
+                      "Value": "'#FBCFE8'"
                     }
                   }
                 }
@@ -113,7 +113,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B3A5C'"
+                      "Value": "'#5B21B6'"
                     }
                   }
                 }
@@ -144,7 +144,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B3A5C'"
+                      "Value": "'#5B21B6'"
                     }
                   }
                 }
@@ -226,7 +226,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },

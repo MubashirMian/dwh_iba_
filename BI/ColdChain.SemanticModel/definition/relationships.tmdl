@@ -1,0 +1,75 @@
+relationship 1f5d6c11-f590-507e-9853-f08cc757b098
+	fromColumn: fact_inventory_snapshot.date_key
+	toColumn: dim_date.date_key
+
+relationship cf573e9c-030e-5b51-bf87-a9923f69d2c5
+	fromColumn: fact_inventory_snapshot.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship 466cfa3b-d30e-5145-aef4-d10dfd1b479d
+	fromColumn: fact_inventory_snapshot.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship a43435d8-4861-5617-b89a-406547f5eddd
+	fromColumn: agg_inventory_daily_health.date_key
+	toColumn: dim_date.date_key
+
+relationship 0f2bb841-3297-535c-9b85-ee10482f6346
+	fromColumn: agg_inventory_daily_health.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship bb75e70c-4b92-506b-9e2c-0c210a48eef2
+	fromColumn: agg_inventory_daily_health.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship 724d10d1-796d-510d-b860-5ebc14e8a17e
+	fromColumn: fact_shipment_line.delivery_date_key
+	toColumn: dim_date.date_key
+
+relationship 9fea9695-f3a0-5ac7-8ef4-09f09e36277b
+	fromColumn: fact_shipment_line.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship 836b2526-fd87-5647-897f-f06ff99547ce
+	fromColumn: fact_shipment_line.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship f38858b9-bfae-5da6-86a1-4286ce337d11
+	fromColumn: fact_shipment_line.plant_sk
+	toColumn: dim_plant.plant_sk
+
+relationship 85f10657-6b86-5f74-8fac-576a55205ee6
+	fromColumn: fact_shipment_line.carrier_sk
+	toColumn: dim_carrier.carrier_sk
+
+relationship c0b9a45c-0481-5c15-85de-4fe068f959ea
+	fromColumn: fact_manufacturing_batch.order_date_key
+	toColumn: dim_date.date_key
+
+relationship 98c763d2-848d-5782-a779-aa554f127537
+	fromColumn: fact_manufacturing_batch.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship a8180707-a9cc-5fae-a0ef-64e76fd1d1c2
+	fromColumn: fact_manufacturing_batch.plant_sk
+	toColumn: dim_plant.plant_sk
+
+relationship cc-rel-iot-date
+	fromColumn: fact_iot_telemetry_hourly.date_key
+	toColumn: dim_date.date_key
+
+relationship cc-rel-iot-device
+	fromColumn: fact_iot_telemetry_hourly.device_sk
+	toColumn: dim_device.device_sk
+
+relationship cc-rel-iot-wh
+	fromColumn: fact_iot_telemetry_hourly.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship cc-rel-iot-veh
+	fromColumn: fact_iot_telemetry_hourly.vehicle_sk
+	toColumn: dim_vehicle.vehicle_sk
+
+relationship cc-rel-iot-car
+	fromColumn: fact_iot_telemetry_hourly.carrier_sk
+	toColumn: dim_carrier.carrier_sk

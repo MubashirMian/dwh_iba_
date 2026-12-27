@@ -1,0 +1,81 @@
+table dim_sales_profile
+	lineageTag: 413d827e-0b48-4c9e-b9d0-c6cfab5e191c
+
+	column sales_profile_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 18644227-9965-49b7-bb8f-64fd8893fac0
+		summarizeBy: none
+		sourceColumn: sales_profile_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_channel
+		dataType: string
+		lineageTag: 11b0ad99-c122-468b-9bf6-ccbc8fe49eca
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 2e674417-43f8-456c-9b57-caf5322c5f03
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column payer_type
+		dataType: string
+		lineageTag: 187da309-5e40-4fff-9213-00e3a19dd55e
+		summarizeBy: none
+		sourceColumn: payer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 56140215-4bf4-4ca9-af51-3bfd54738a58
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column promotion_code
+		dataType: string
+		lineageTag: c523bfda-ca1a-4e34-aece-7bedec274b2e
+		summarizeBy: none
+		sourceColumn: promotion_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column prescription_required_flag
+		dataType: string
+		lineageTag: d9125d78-6728-4f02-812d-8d9d2d5ed475
+		summarizeBy: none
+		sourceColumn: prescription_required_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_flag
+		dataType: string
+		lineageTag: 890c51c0-c3c4-4631-ad4b-a1ab78a3966a
+		summarizeBy: none
+		sourceColumn: return_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sales_profile = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_sales_profile = Source{[Schema="gold",Item="dim_sales_profile"]}[Data]
+				in
+				    gold_dim_sales_profile
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

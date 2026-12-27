@@ -1,0 +1,131 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1253.4003706717524,
+            "y": 607.22564141318867
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "f172f08c-8378-4f05-a28d-e096e0f2fc66",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 480.18983757045942,
+            "y": 300.10263933361807
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1019.4003706717524,
+            "y": 420.84490064143642
+          },
+          "nodeIndex": "dim_facility",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.15865256227619,
+            "y": -50
+          },
+          "nodeIndex": "dim_medicine",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 954.11181843739928,
+            "y": 996.45128282637734
+          },
+          "nodeIndex": "dim_sales_profile",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 291.88323013126535,
+            "y": 646.332810267337
+          },
+          "nodeIndex": "dim_warehouse",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 764.32715591877536,
+            "y": -48.564491075870819
+          },
+          "nodeIndex": "fact_demand",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 198.18238746884435
+          },
+          "nodeIndex": "fact_inventory",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 735.20560626754263,
+            "y": 646.23929485504186
+          },
+          "nodeIndex": "fact_pharm_sales",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 22.60862297424881,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -20,3 +20,13 @@ providers:
     allowUiUpdates: true
     options:
       path: /etc/grafana/provisioning/dashboards/irm
+
+  - name: 'Pharma DWH - Cold Chain'
+    orgId: 1
+    folder: 'Pharma DWH - Cold Chain'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/cold_chain

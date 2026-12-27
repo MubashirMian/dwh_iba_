@@ -1,0 +1,183 @@
+table fact_inventory
+	lineageTag: 04b1688e-0bd8-4abb-917a-34d7c94fcfc9
+
+	column inventory_snapshot_id
+		dataType: string
+		lineageTag: 155fadf9-55ff-44a2-b927-a87056f6a614
+		summarizeBy: none
+		sourceColumn: inventory_snapshot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 61fef2c3-303f-4478-94de-9e258ec5afbc
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: f0322966-0cd6-461d-a693-c9c0d5ee8292
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f82a8a6-8b12-4735-9d74-5e2125b75493
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_lot_id
+		dataType: string
+		lineageTag: 3c2dd607-cd37-4b1d-b099-569605ffc232
+		summarizeBy: none
+		sourceColumn: warehouse_lot_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_zone_id
+		dataType: string
+		lineageTag: b4b58485-f304-4c4b-9eed-f29a06efdc56
+		summarizeBy: none
+		sourceColumn: storage_zone_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column production_batch_id
+		dataType: string
+		lineageTag: a009664b-61ec-4260-bf82-41a52bde91db
+		summarizeBy: none
+		sourceColumn: production_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column batch_expiry_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dc4f74ce-4723-4c18-b8ed-364a84fc6b77
+		summarizeBy: none
+		sourceColumn: batch_expiry_date
+
+		variation Variation
+			isDefault
+			relationship: 0f8198a2-1612-4db1-9187-88b158685097
+			defaultHierarchy: LocalDateTable_a440fffa-4b57-4ed7-98cc-8c03ba49e9e2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_to_expiry
+		dataType: int64
+		formatString: 0
+		lineageTag: fe19b208-2ef1-4735-b68e-449f3e03cb0e
+		summarizeBy: sum
+		sourceColumn: days_to_expiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 579166ca-4e4f-456c-bafb-288d3510e297
+		summarizeBy: sum
+		sourceColumn: available_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column reserved_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a5448cf-7c93-4368-8d75-2cca6233e240
+		summarizeBy: sum
+		sourceColumn: reserved_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: b1f55004-be00-4ee5-81b4-0629315452ca
+		summarizeBy: sum
+		sourceColumn: opening_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 53a02449-a278-401a-8dfd-fbcc0ccb673e
+		summarizeBy: sum
+		sourceColumn: received_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 514e110f-a4c9-46c3-946a-bcbbad9bada4
+		summarizeBy: sum
+		sourceColumn: shipped_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column closing_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: c056a50e-edfb-4a41-9b0e-cf57d05d235c
+		summarizeBy: sum
+		sourceColumn: closing_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 923591d6-6cba-4da6-b1a1-c37396299347
+		summarizeBy: sum
+		sourceColumn: stockout_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column near_expiry_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: d1b7e71b-d966-446a-8e00-1d1d663ee1aa
+		summarizeBy: sum
+		sourceColumn: near_expiry_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column fefo_compliance_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 2deaca56-f3fe-4724-95f0-236ef95da632
+		summarizeBy: sum
+		sourceColumn: fefo_compliance_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_fact_inventory = Source{[Schema="gold",Item="fact_inventory"]}[Data]
+				in
+				    gold_fact_inventory
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

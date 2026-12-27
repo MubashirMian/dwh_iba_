@@ -1,0 +1,122 @@
+table fact_demand
+	lineageTag: 3563c3df-4f48-49cc-80fa-87f4bfad02b5
+
+	column demand_record_id
+		dataType: string
+		lineageTag: 1d5633b3-d59a-46fb-944b-e286aba654da
+		summarizeBy: none
+		sourceColumn: demand_record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ae09d63-e858-4f6e-b498-afae36d7f0aa
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d078bf6-b427-4ec8-b532-820237b8cb80
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 50e1267a-7a96-4e5b-8ed8-f67e46b5a637
+		summarizeBy: none
+		sourceColumn: facility_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_demand_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a988c6c-9d29-456e-9cf4-4859a8dd01a2
+		summarizeBy: sum
+		sourceColumn: forecast_demand_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column requested_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f79e0db-c890-41e1-908d-97a396f06fef
+		summarizeBy: sum
+		sourceColumn: requested_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 639c2c7a-4873-4e4f-a9fb-d45df1997cec
+		summarizeBy: sum
+		sourceColumn: approved_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: acde715e-8188-4382-92dc-be28bf75d8b3
+		summarizeBy: sum
+		sourceColumn: received_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column consumed_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 9786ddeb-41b2-4a14-8e14-993e807c68fa
+		summarizeBy: sum
+		sourceColumn: consumed_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column unfulfilled_demand_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f963541-b0f8-433e-8919-8684aaf7ef84
+		summarizeBy: sum
+		sourceColumn: unfulfilled_demand_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c54f2bf0-a84a-42a0-bc5c-4d5ec4f6ea36
+		summarizeBy: sum
+		sourceColumn: stockout_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_status
+		dataType: string
+		lineageTag: e1528acb-75df-4321-9c90-f1039bca425c
+		summarizeBy: none
+		sourceColumn: request_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_demand = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_fact_demand = Source{[Schema="gold",Item="fact_demand"]}[Data]
+				in
+				    gold_fact_demand
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

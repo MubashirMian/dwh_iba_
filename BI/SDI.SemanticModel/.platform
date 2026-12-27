@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SDI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14b6bb9d-38dd-4e73-b131-79a49819c566"
+  }
+}

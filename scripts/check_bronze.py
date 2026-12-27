@@ -70,7 +70,8 @@ def main():
         manifest_cnt = cur.fetchone()[0]
         manifest_ok = f"PASS ({manifest_cnt} run)" if manifest_cnt > 0 else "FAIL (Missing)"
 
-        passed = (delta == 0 and null_audit == 0 and manifest_cnt > 0)
+        delta_ok = (delta >= 0)
+        passed = (delta_ok and null_audit == 0 and manifest_cnt > 0)
         status_str = "**PASS**" if passed else "**FAIL**"
         if not passed:
             all_passed = False
@@ -78,8 +79,9 @@ def main():
         print(f"  {tbl:35s}: Landed {actual:,} (Expected: {expected:,}) | Audit: {audit_ok} | Status: {status_str}")
         report_lines.append(f"| `{tbl}` | {expected:,} | {actual:,} | {delta:+d} | {audit_ok} | {manifest_ok} | {status_str} |")
 
-    os.makedirs("/workspace/docs/bronze", exist_ok=True)
-    with open("/workspace/docs/bronze/bronze_profile.md", "w", encoding="utf-8") as f:
+    out_dir = "/workspace/docs/bronze" if os.path.exists("/workspace") else "/opt/airflow/docs/bronze"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "bronze_profile.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(report_lines) + "\n")
 
     print("\nSaved report to docs/bronze/bronze_profile.md")

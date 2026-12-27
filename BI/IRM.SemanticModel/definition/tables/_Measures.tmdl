@@ -298,3 +298,35 @@ table _Measures
 			)
 		displayFolder: 05_UI_Helpers
 		lineageTag: irm-m-selected-expiry90d
+
+	/// Latest snapshot date text for DATA STATUS card
+	measure IRM_LastRefresh_Text =
+			VAR _dk = CALCULATE(MAX(fact_inventory_snapshot[date_key]), ALL(dim_date))
+			VAR _d = DATE(INT(_dk / 10000), MOD(INT(_dk / 100), 100), MOD(_dk, 100))
+			RETURN "Latest Snapshot: " & FORMAT(_d, "dd/MM/yy")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-last-refresh
+
+	/// Performance indicator for Stockout Risk
+	measure IRM_Stockout_Perf = IF([StockoutRiskSKUs_Snapshot] = 0, "▲ On Target (0)", "▼ Alert: " & FORMAT([StockoutRiskSKUs_Snapshot], "#,##0") & " SKUs | Target: 0")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-perf-stockout
+
+	/// Performance indicator for Overstock
+	measure IRM_Overstock_Perf = IF([OverstockSKUs_Snapshot] = 0, "▲ On Target (0)", "▼ Alert: " & FORMAT([OverstockSKUs_Snapshot], "#,##0") & " SKUs | Target: 0")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-perf-overstock
+
+	/// Performance indicator for 90d Expiry Risk
+	measure IRM_Expiry_Perf =
+			VAR _d = [AtRiskExpiryValue_90d_USD] - [Target_AtRisk90d_USD]
+			RETURN IF(_d <= 0, "▲ " & FORMAT(-_d, "$#,##0") & " under $50K Target", "▼ +" & FORMAT(_d, "$#,##0") & " over $50K Target")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-perf-expiry
+
+	/// Performance indicator for FEFO Score
+	measure IRM_FEFO_Perf =
+			VAR _d = [FEFOComplianceRatePct] - [Target_FEFO_Pct]
+			RETURN IF(_d >= 0, "▲ +" & FORMAT(_d, "0.0%") & " vs 95% Target", "▼ " & FORMAT(_d, "0.0%") & " vs 95% Target")
+		displayFolder: 05_UI_Helpers
+		lineageTag: irm-m-perf-fefo

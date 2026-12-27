@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_date","dim_medicine","dim_facility","dim_warehouse","dim_sales_profile","fact_pharm_sales","fact_demand","fact_inventory","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_date
+ref table DateTableTemplate_adb8b6d1-74fb-44bc-a4f0-4c9fde6864d3
+ref table dim_medicine
+ref table LocalDateTable_a9c17b5c-efbc-4b73-b6a1-3325a2ce8192
+ref table LocalDateTable_3888bc36-2472-4996-a234-3caa0d28c338
+ref table dim_facility
+ref table dim_warehouse
+ref table dim_sales_profile
+ref table fact_pharm_sales
+ref table fact_demand
+ref table fact_inventory
+ref table LocalDateTable_a440fffa-4b57-4ed7-98cc-8c03ba49e9e2
+ref table _Measures
+
+ref cultureInfo en-US
+

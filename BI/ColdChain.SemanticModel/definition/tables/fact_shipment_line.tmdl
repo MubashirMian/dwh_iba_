@@ -1,0 +1,290 @@
+table fact_shipment_line
+	lineageTag: 5fa6749a-58b7-5b33-b27d-04e84d126f91
+
+	column shipment_line_pk
+		dataType: string
+		lineageTag: 6084cea5-a04f-5a57-9409-f0b4c2cb9ec7
+		summarizeBy: none
+		sourceColumn: shipment_line_pk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 99adb5ec-7d23-538a-a9dc-a5586052a896
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_line_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 675ac834-3192-50a8-a166-afed888b9344
+		summarizeBy: none
+		sourceColumn: shipment_line_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column sscc18
+		dataType: string
+		lineageTag: 05b4bcd1-e406-55c6-b5f1-a1d9fd16e34e
+		summarizeBy: none
+		sourceColumn: sscc18
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturing_order_id
+		dataType: string
+		lineageTag: 2ac9e14b-6fd6-506c-8b3a-d828491e2fa1
+		summarizeBy: none
+		sourceColumn: manufacturing_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column production_batch_id
+		dataType: string
+		lineageTag: a8a23c65-6ebe-5963-bbb1-f050b21e4eaa
+		summarizeBy: none
+		sourceColumn: production_batch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 568d9503-5d10-570d-952f-e9f2c0c4a112
+		summarizeBy: none
+		sourceColumn: dispatch_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 45ffcdc9-6e9e-5ff0-9d37-7eaf4b843c3f
+		summarizeBy: none
+		sourceColumn: promised_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a2293c93-eb6d-584b-b227-4d0df3a46dbc
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: baa4c033-13ce-580a-a3ea-f62b9d00ff84
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: dc4b811a-7777-543c-bdd4-010f5a6f7938
+		summarizeBy: none
+		sourceColumn: plant_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 950340c2-2fc9-5521-8542-fe806e9e3c5d
+		summarizeBy: none
+		sourceColumn: warehouse_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e0b1479-84de-56c6-bd00-e7bde7d8dd14
+		summarizeBy: none
+		sourceColumn: carrier_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		lineageTag: 00bc7d14-5689-518c-8223-a871e7646029
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column cold_chain_required_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 40a9ccfc-ad1a-51f9-8ac3-7b958747e013
+		summarizeBy: none
+		sourceColumn: cold_chain_required_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 706eb065-47f4-56ad-8d09-667bb877be8a
+		summarizeBy: none
+		sourceColumn: shipped_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: dc0f2291-7ae0-5d5e-b867-af80a453571f
+		summarizeBy: none
+		sourceColumn: received_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column damaged_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 16af049f-abba-541b-b194-4c0c709ce7c7
+		summarizeBy: none
+		sourceColumn: damaged_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column short_quantity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: c1c0c5f0-22ee-55e7-a00c-1632f9096b30
+		summarizeBy: none
+		sourceColumn: short_quantity_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_miles
+		dataType: double
+		lineageTag: 92211c8a-f819-5538-a075-83923d345d08
+		summarizeBy: none
+		sourceColumn: distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+	column transit_hours
+		dataType: double
+		lineageTag: f1be6e40-fc60-5212-83c5-30a81a948c18
+		summarizeBy: none
+		sourceColumn: transit_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1eec8191-9036-54ec-a887-82f86c9e5966
+		summarizeBy: none
+		sourceColumn: actual_lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 1739a159-b7b1-527c-95d2-b2e41db34b79
+		summarizeBy: none
+		sourceColumn: delivery_delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_delivery_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 04fc813e-b789-513e-bcb3-f8f6b1c88e5e
+		summarizeBy: none
+		sourceColumn: on_time_delivery_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_full_delivery_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: d061299e-f1c4-5761-9b83-3b2d2030196a
+		summarizeBy: none
+		sourceColumn: in_full_delivery_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column otif_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: fc67e90d-83df-5c30-b03d-35864baf4cd7
+		summarizeBy: none
+		sourceColumn: otif_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_cost_usd
+		dataType: double
+		lineageTag: e1084041-bf6e-5d64-8070-0917945f92a9
+		summarizeBy: none
+		sourceColumn: freight_cost_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_cost_per_pack_usd
+		dataType: double
+		lineageTag: 4fc0158d-ec1e-5df3-97bc-19d3ae99cabf
+		summarizeBy: none
+		sourceColumn: freight_cost_per_pack_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column temp_monitoring_required_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fa78d93-ab44-5696-8f22-0296582d842b
+		summarizeBy: none
+		sourceColumn: temp_monitoring_required_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column temperature_excursion_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: fa4310bf-a4f4-5719-8117-3839536e5fc9
+		summarizeBy: none
+		sourceColumn: temperature_excursion_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column proof_of_delivery_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 150ecac7-dde2-5be6-b806-f517030e105f
+		summarizeBy: none
+		sourceColumn: proof_of_delivery_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_exception_reason
+		dataType: string
+		lineageTag: 37862cf0-e546-5f93-a956-8b0cde93233d
+		summarizeBy: none
+		sourceColumn: delivery_exception_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_shipment_line = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_fact_shipment_line = Source{[Schema="gold",Item="fact_shipment_line"]}[Data]
+				in
+				    gold_fact_shipment_line
+
+	annotation PBI_ResultType = Table

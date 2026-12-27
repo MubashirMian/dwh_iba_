@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SDI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d3e8bd13-d213-42b0-80b4-f2570e84baf7"
+  }
+}

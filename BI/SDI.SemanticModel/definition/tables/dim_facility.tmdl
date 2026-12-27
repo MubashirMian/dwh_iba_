@@ -1,0 +1,73 @@
+table dim_facility
+	lineageTag: 600ea893-7794-4a1e-b0c9-19dcca0215c0
+
+	column facility_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ffd61ab-ac92-41b2-8f1b-6771cd5cca52
+		summarizeBy: none
+		sourceColumn: facility_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 5ec39380-4f24-441b-a1c1-f025e470888c
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: de15c56a-8264-4058-9e45-feb47dc26406
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_type
+		dataType: string
+		lineageTag: b5139689-b5a7-4a12-be00-ba821a70cf1a
+		summarizeBy: none
+		sourceColumn: facility_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 55a7753e-f5d2-4362-b78f-1c347df037ed
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 2f67197e-ca83-4ebb-99e2-4599f6713a20
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 835d38e5-b030-4607-8ba9-e96110a3d5f6
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_facility = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_facility = Source{[Schema="gold",Item="dim_facility"]}[Data]
+				in
+				    gold_dim_facility
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

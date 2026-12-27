@@ -1,0 +1,292 @@
+table dim_medicine
+	lineageTag: b7d85f3b-babf-527e-9d59-5d8450ae8d61
+
+	column medicine_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 296221a3-0a58-506b-be06-f7a6ebd4a677
+		summarizeBy: none
+		sourceColumn: medicine_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column medicine_id
+		dataType: string
+		lineageTag: 0607e2c8-1ad4-5ff6-b572-6aafd415ae62
+		summarizeBy: none
+		sourceColumn: medicine_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column internal_sku
+		dataType: string
+		lineageTag: 7bdc0760-1ec9-54a8-b81b-729add68cd98
+		summarizeBy: none
+		sourceColumn: internal_sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column gtin14
+		dataType: string
+		lineageTag: f34ccf7c-e5a3-52ec-bf58-915063f478e2
+		summarizeBy: none
+		sourceColumn: gtin14
+
+		annotation SummarizationSetBy = Automatic
+
+	column generic_name
+		dataType: string
+		lineageTag: 1e3ce8b4-6202-5962-9965-6e5379f1d1aa
+		summarizeBy: none
+		sourceColumn: generic_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_name
+		dataType: string
+		lineageTag: 8c565cdd-aae4-573d-8932-1224c02f0fc2
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column disease_category
+		dataType: string
+		lineageTag: 56e1e352-806a-5aab-af78-2b57ea73bb7f
+		summarizeBy: none
+		sourceColumn: disease_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column icd10_category
+		dataType: string
+		lineageTag: 4cb3ab16-7782-5411-9cfb-da67e51d292f
+		summarizeBy: none
+		sourceColumn: icd10_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column atc_code
+		dataType: string
+		lineageTag: bbea0800-af52-580b-9b3f-d3fe44b3facb
+		summarizeBy: none
+		sourceColumn: atc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column therapeutic_class
+		dataType: string
+		lineageTag: 76217fb5-c0f6-5ee5-9d0e-9fbf4968948f
+		summarizeBy: none
+		sourceColumn: therapeutic_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column dosage_form
+		dataType: string
+		lineageTag: 3c957bd1-8be8-575d-8748-2f016529d736
+		summarizeBy: none
+		sourceColumn: dosage_form
+
+		annotation SummarizationSetBy = Automatic
+
+	column strength
+		dataType: string
+		lineageTag: 9b057520-7059-5c4b-a494-668f34aaa6b0
+		summarizeBy: none
+		sourceColumn: strength
+
+		annotation SummarizationSetBy = Automatic
+
+	column wholesale_price_usd
+		dataType: double
+		lineageTag: c13bad6e-2e32-5a09-9330-2e898dd9d355
+		summarizeBy: none
+		sourceColumn: wholesale_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_retail_price_usd
+		dataType: double
+		lineageTag: d9bccb0d-b208-5a01-aea5-d85b6a530f4d
+		summarizeBy: none
+		sourceColumn: recommended_retail_price_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_manufacturing_cost_usd
+		dataType: double
+		lineageTag: 0e922b11-72d7-5aaa-9684-b655b30442aa
+		summarizeBy: none
+		sourceColumn: unit_manufacturing_cost_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_min_temp_c
+		dataType: double
+		lineageTag: a837b6ff-410b-5d09-a6f2-d3b801a0783f
+		summarizeBy: none
+		sourceColumn: storage_min_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_max_temp_c
+		dataType: double
+		lineageTag: a113bad5-a4d3-5bb0-8ced-3f727ade91b0
+		summarizeBy: none
+		sourceColumn: storage_max_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column storage_band
+		dataType: string
+		lineageTag: 61cd653b-f0f7-51b0-9b96-20d52f1e329c
+		summarizeBy: none
+		sourceColumn: storage_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column cold_chain_flag
+		dataType: boolean
+		lineageTag: e41c0f7e-a152-54d5-b621-c9765daf4c2a
+		summarizeBy: none
+		sourceColumn: cold_chain_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelf_life_months
+		dataType: int64
+		formatString: 0
+		lineageTag: da513ad4-2e2c-5573-a232-c19b104d2c60
+		summarizeBy: none
+		sourceColumn: shelf_life_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_remaining_shelf_life_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c284093-e367-5400-9231-61cd58e82b1e
+		summarizeBy: none
+		sourceColumn: min_remaining_shelf_life_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column safety_stock_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ad8319b-d3ab-540d-aa2f-bb6692588344
+		summarizeBy: none
+		sourceColumn: safety_stock_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_review_cycle_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fee1d44-aa52-5d45-87d0-9f275a7634a2
+		summarizeBy: none
+		sourceColumn: reorder_review_cycle_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturing_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b1c76967-797b-5d0e-9711-2dc4fa55c36b
+		summarizeBy: none
+		sourceColumn: manufacturing_lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_batch_size_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 71651c1e-f0df-519b-947c-dbdf7e633511
+		summarizeBy: none
+		sourceColumn: standard_batch_size_packs
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_supplier_id
+		dataType: string
+		lineageTag: 16b061a4-98f8-5edc-b220-cc61dcb10f45
+		summarizeBy: none
+		sourceColumn: primary_supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_plant_id
+		dataType: string
+		lineageTag: 477d6a4a-7b04-5c69-926a-8a2b2fac8bb9
+		summarizeBy: none
+		sourceColumn: primary_plant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 8ca33b5b-840b-5aef-8958-8884c1c832ae
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 44f1d40c-df0a-5cbf-afb5-8a943762a589
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current_flag
+		dataType: boolean
+		lineageTag: 690db114-cd1f-5a32-bf6a-769dbe4f524d
+		summarizeBy: none
+		sourceColumn: is_current_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Product
+		lineageTag: b2222222-2222-2222-2222-222222222201
+
+		level 'Therapeutic Class'
+			lineageTag: b2222222-2222-2222-2222-222222222202
+			column: therapeutic_class
+
+		level Medicine
+			lineageTag: b2222222-2222-2222-2222-222222222203
+			column: brand_name
+
+	partition dim_medicine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_medicine = Source{[Schema="gold",Item="dim_medicine"]}[Data]
+				in
+				    gold_dim_medicine
+
+	annotation PBI_ResultType = Table
+
+	column TherapeuticClass_Top8 =
+			VAR _cls = dim_medicine[therapeutic_class]
+			VAR _rk =
+				RANKX(
+					ALL(dim_medicine[therapeutic_class]),
+					CALCULATE(SUM(fact_inventory_snapshot[at_risk_90d_cogs_usd])),
+					,
+					DESC,
+					DENSE
+				)
+			RETURN IF(_rk <= 8, _cls, "Others")
+		dataType: string
+		lineageTag: irm-col-class-top8
+		summarizeBy: none

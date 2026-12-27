@@ -1,0 +1,175 @@
+DEFINE
+-- 01 Commercial
+MEASURE _Measures[CommercialUnitsSold] = SUM(fact_pharm_sales[quantity_sold_packs])
+
+MEASURE _Measures[CommercialUnitsSold_PureRetail] =
+    CALCULATE(
+        [CommercialUnitsSold],
+        KEEPFILTERS(dim_facility[facility_type] <> "Hospital Pharmacy")
+    )
+
+MEASURE _Measures[GrossSalesUSD] = SUM(fact_pharm_sales[gross_sales_amount_usd])
+
+MEASURE _Measures[DiscountAmountUSD] = SUM(fact_pharm_sales[discount_amount_usd])
+
+MEASURE _Measures[DiscountPenetrationPct] = DIVIDE([DiscountAmountUSD], [GrossSalesUSD], 0)
+
+MEASURE _Measures[NetSalesUSD] = SUM(fact_pharm_sales[net_sales_amount_usd])
+
+MEASURE _Measures[CostOfGoodsSoldUSD] = SUM(fact_pharm_sales[cost_of_goods_sold_usd])
+
+MEASURE _Measures[GrossMarginUSD] = [NetSalesUSD] - [CostOfGoodsSoldUSD]
+
+MEASURE _Measures[GrossMarginPct] = DIVIDE([GrossMarginUSD], [NetSalesUSD], 0)
+
+MEASURE _Measures[ReturnedQuantityPacks] = SUM(fact_pharm_sales[returned_quantity_packs])
+
+MEASURE _Measures[ReturnRatePct] = DIVIDE([ReturnedQuantityPacks], [CommercialUnitsSold], 0)
+
+MEASURE _Measures[PackWeightedAvgDaysToExpiry] =
+    VAR TotalWeightedDays =
+        SUMX(
+            fact_pharm_sales,
+            fact_pharm_sales[days_to_expiry_at_sale] * fact_pharm_sales[quantity_sold_packs]
+        )
+    VAR TotalPacks = [CommercialUnitsSold]
+    RETURN DIVIDE(TotalWeightedDays, TotalPacks, BLANK())
+
+-- 02 Clinical Demand
+MEASURE _Measures[HospitalForecastPacks] = SUM(fact_demand[forecast_demand_packs])
+
+MEASURE _Measures[HospitalRequestedPacks] = SUM(fact_demand[requested_quantity_packs])
+
+MEASURE _Measures[HospitalApprovedPacks] = SUM(fact_demand[approved_quantity_packs])
+
+MEASURE _Measures[HospitalReceivedPacks] = SUM(fact_demand[received_quantity_packs])
+
+MEASURE _Measures[HospitalConsumedPacks] = SUM(fact_demand[consumed_quantity_packs])
+
+MEASURE _Measures[HospitalUnfulfilledPacks] = SUM(fact_demand[unfulfilled_demand_packs])
+
+MEASURE _Measures[HospitalFillRatePct] = DIVIDE([HospitalConsumedPacks], [HospitalRequestedPacks], 0)
+
+MEASURE _Measures[HospitalStockoutDays] = SUM(fact_demand[stockout_days])
+
+MEASURE _Measures[ForecastAccuracyPct] =
+    VAR AbsVariance =
+        SUMX(
+            fact_demand,
+            ABS(fact_demand[forecast_demand_packs] - fact_demand[consumed_quantity_packs])
+        )
+    VAR TotalConsumed = [HospitalConsumedPacks]
+    RETURN 1 - DIVIDE(AbsVariance, TotalConsumed, 1)
+
+-- 03 Warehouse and Inventory (snapshot-safe)
+MEASURE _Measures[AvailableQuantityPacks_Snapshot] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN CALCULATE(SUM(fact_inventory[available_quantity_packs]), dim_date[full_date] = LatestDate)
+
+MEASURE _Measures[ReservedQuantityPacks_Snapshot] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN CALCULATE(SUM(fact_inventory[reserved_quantity_packs]), dim_date[full_date] = LatestDate)
+
+MEASURE _Measures[TotalInventoryPacks_Snapshot] =
+    [AvailableQuantityPacks_Snapshot] + [ReservedQuantityPacks_Snapshot]
+
+MEASURE _Measures[ReceivedQuantityPacks_Flow] = SUM(fact_inventory[received_quantity_packs])
+
+MEASURE _Measures[ShippedQuantityPacks_Flow] = SUM(fact_inventory[shipped_quantity_packs])
+
+MEASURE _Measures[AvgDaysToExpiry_Snapshot] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN CALCULATE(AVERAGE(fact_inventory[days_to_expiry]), dim_date[full_date] = LatestDate)
+
+MEASURE _Measures[FEFOComplianceRatePct] = AVERAGE(fact_inventory[fefo_compliance_flag])
+
+MEASURE _Measures[StockoutFlagRatePct] = AVERAGE(fact_inventory[stockout_flag])
+
+MEASURE _Measures[NearExpiryFlagRatePct] = AVERAGE(fact_inventory[near_expiry_flag])
+
+-- 04 Strategic and Risk
+MEASURE _Measures[SupplyDemandGapPacks] =
+    [AvailableQuantityPacks_Snapshot] - [HospitalUnfulfilledPacks]
+
+MEASURE _Measures[MonthsOfInventoryCover] =
+    VAR MonthlyDemand =
+        CALCULATE(
+            AVERAGEX(VALUES(dim_date[month_number]), [HospitalRequestedPacks])
+        )
+    RETURN DIVIDE([AvailableQuantityPacks_Snapshot], MonthlyDemand, BLANK())
+
+MEASURE _Measures[AtRiskExpiryPacks_Under30d] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN
+        CALCULATE(
+            SUM(fact_inventory[available_quantity_packs]),
+            fact_inventory[days_to_expiry] <= 30,
+            dim_date[full_date] = LatestDate
+        )
+
+MEASURE _Measures[AtRiskExpiryPacks_31to90d] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN
+        CALCULATE(
+            SUM(fact_inventory[available_quantity_packs]),
+            fact_inventory[days_to_expiry] > 30,
+            fact_inventory[days_to_expiry] <= 90,
+            dim_date[full_date] = LatestDate
+        )
+
+MEASURE _Measures[AtRiskExpiryValue_COGS_USD] =
+    VAR LatestDate = MAX(dim_date[full_date])
+    RETURN
+        CALCULATE(
+            SUMX(
+                fact_inventory,
+                fact_inventory[available_quantity_packs] * RELATED(dim_medicine[unit_manufacturing_cost_usd])
+            ),
+            fact_inventory[days_to_expiry] <= 30,
+            dim_date[full_date] = LatestDate
+        )
+
+MEASURE _Measures[SalesToDemandRatio] =
+    DIVIDE([CommercialUnitsSold_PureRetail], [HospitalConsumedPacks], BLANK())
+
+-- 05 Time Intelligence
+MEASURE _Measures[DefaultEvaluationDate] =
+    VAR MaxDataDate = CALCULATE(MAX(fact_pharm_sales[date_key]), ALL(fact_pharm_sales))
+    VAR YearNum = INT(MaxDataDate / 10000)
+    VAR MonthNum = INT(MOD(MaxDataDate, 10000) / 100)
+    VAR DayNum = MOD(MaxDataDate, 100)
+    RETURN DATE(YearNum, MonthNum, DayNum)
+
+MEASURE _Measures[NetSalesUSD_PriorPeriod] =
+    CALCULATE([NetSalesUSD], DATEADD(dim_date[full_date], -1, MONTH))
+
+MEASURE _Measures[NetSalesUSD_MoM_VariancePct] =
+    VAR CurrentVal = [NetSalesUSD]
+    VAR PriorVal = [NetSalesUSD_PriorPeriod]
+    RETURN DIVIDE(CurrentVal - PriorVal, PriorVal, 0)
+
+MEASURE _Measures[HospitalFillRatePct_PriorPeriod] =
+    CALCULATE([HospitalFillRatePct], DATEADD(dim_date[full_date], -1, MONTH))
+
+MEASURE _Measures[HospitalFillRatePct_MoM_Delta] =
+    [HospitalFillRatePct] - [HospitalFillRatePct_PriorPeriod]
+
+MEASURE _Measures[HospitalUnfulfilledPacks_PriorPeriod] =
+    CALCULATE([HospitalUnfulfilledPacks], DATEADD(dim_date[full_date], -1, MONTH))
+
+MEASURE _Measures[HospitalUnfulfilled_MoM_VariancePct] =
+    VAR CurrentVal = [HospitalUnfulfilledPacks]
+    VAR PriorVal = [HospitalUnfulfilledPacks_PriorPeriod]
+    RETURN DIVIDE(CurrentVal - PriorVal, PriorVal, 0)
+
+-- 06 Executive Insight text
+MEASURE _Measures[ExecutiveHeadlineInsight_Text] =
+    VAR FillRate = [HospitalFillRatePct]
+    VAR Unfulfilled = [HospitalUnfulfilledPacks]
+    VAR ExpiryExposure = [AtRiskExpiryValue_COGS_USD]
+    VAR FEFO = [FEFOComplianceRatePct]
+    RETURN
+        "NETWORK STATUS: Overall clinical hospital fill rate is " & FORMAT(FillRate, "0.0%") &
+        " with " & FORMAT(Unfulfilled, "#,##0") & " packs unfulfilled. " &
+        "Cold-chain FEFO compliance is operating at " & FORMAT(FEFO, "0.0%") & ". " &
+        "Immediate financial value at risk from batches expiring within 30 days is " & FORMAT(ExpiryExposure, "$#,##0") & "."

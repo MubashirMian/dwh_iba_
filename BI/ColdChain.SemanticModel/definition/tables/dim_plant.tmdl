@@ -1,0 +1,54 @@
+table dim_plant
+	lineageTag: 8dfedbc6-c23b-5f32-b6b4-b5856605852d
+
+	column plant_sk
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ad5147f-4d23-5293-bd18-9fba89a8fdca
+		summarizeBy: none
+		sourceColumn: plant_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_id
+		dataType: string
+		lineageTag: c913505d-013b-56e6-9485-97a6d6bed234
+		summarizeBy: none
+		sourceColumn: plant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_name
+		dataType: string
+		lineageTag: b8c0afe8-c722-5dfc-aa97-e6aab943f2cf
+		summarizeBy: none
+		sourceColumn: plant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_gln
+		dataType: string
+		lineageTag: d34ff1a2-e296-5bce-ad8b-11b686dcbd66
+		summarizeBy: none
+		sourceColumn: plant_gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 2d15c838-c7df-51de-be91-9d9cc13f7dca
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "dwh"),
+				    gold_dim_plant = Source{[Schema="gold",Item="dim_plant"]}[Data]
+				in
+				    gold_dim_plant
+
+	annotation PBI_ResultType = Table

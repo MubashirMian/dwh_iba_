@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "page_01_executive_overview",
+    "page_02_demand_supply_balance",
+    "page_03_stockout_expiry_risk",
+    "page_04_commercial_performance",
+    "page_05_cold_chain_quality",
+    "page_06_drillthrough_medicine",
+    "page_07_help_governance"
+  ],
+  "activePageName": "page_02_demand_supply_balance"
+}

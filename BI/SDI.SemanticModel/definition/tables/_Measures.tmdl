@@ -1,0 +1,408 @@
+table _Measures
+	lineageTag: f172f08c-8378-4f05-a28d-e096e0f2fc66
+
+	measure CommercialUnitsSold = SUM(fact_pharm_sales[quantity_sold_packs])
+		formatString: 0
+		lineageTag: e1543be2-7b88-498d-bfe8-7e8cc85be93d
+
+	measure CommercialUnitsSold_PureRetail = ```
+			
+			    CALCULATE(
+			        [CommercialUnitsSold],
+			        KEEPFILTERS(dim_facility[facility_type] <> "Hospital Pharmacy")
+			    )
+			```
+		formatString: 0
+		lineageTag: 356ca370-f60c-46b2-b4e8-b974eda8ca94
+
+	measure GrossSalesUSD = SUM(fact_pharm_sales[gross_sales_amount_usd])
+		lineageTag: d01d7082-8605-4a66-8fb1-eae2f8075d62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiscountAmountUSD = SUM(fact_pharm_sales[discount_amount_usd])
+		lineageTag: 4ca68329-ab0d-4c4a-992a-826f39ba1df3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DiscountPenetrationPct = DIVIDE([DiscountAmountUSD], [GrossSalesUSD], 0)
+		lineageTag: acdd153e-9e85-4ad8-80e1-083890936030
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure NetSalesUSD = SUM(fact_pharm_sales[net_sales_amount_usd])
+		lineageTag: 0b7e8e1e-e249-401c-a613-1d4db27a2b70
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CostOfGoodsSoldUSD = SUM(fact_pharm_sales[cost_of_goods_sold_usd])
+		lineageTag: 3471471a-50c0-4d46-94a3-bc2f37d2c91e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure GrossMarginUSD = [NetSalesUSD] - [CostOfGoodsSoldUSD]
+		lineageTag: b118a3a2-4fd9-4ec9-9ab2-46e758b17f5c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure GrossMarginPct = DIVIDE([GrossMarginUSD], [NetSalesUSD], 0)
+		lineageTag: 7ef38577-3641-4438-bca0-6dc5f3d214fd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReturnedQuantityPacks = SUM(fact_pharm_sales[returned_quantity_packs])
+		formatString: 0
+		lineageTag: 7009b52b-e3bd-465b-8fe0-a8fb34183371
+
+	measure ReturnRatePct = DIVIDE([ReturnedQuantityPacks], [CommercialUnitsSold], 0)
+		lineageTag: e1f166f4-d7b6-4421-9ab5-2393505173a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PackWeightedAvgDaysToExpiry = ```
+			
+			    VAR TotalWeightedDays =
+			        SUMX(
+			            fact_pharm_sales,
+			            fact_pharm_sales[days_to_expiry_at_sale] * fact_pharm_sales[quantity_sold_packs]
+			        )
+			    VAR TotalPacks = [CommercialUnitsSold]
+			    RETURN DIVIDE(TotalWeightedDays, TotalPacks, BLANK())
+			```
+		lineageTag: 001a0492-e293-4aa9-b3cd-ea225dd74971
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HospitalForecastPacks = SUM(fact_demand[forecast_demand_packs])
+		formatString: 0
+		lineageTag: f61c5d8a-9293-430e-8615-89f5fdfed60e
+
+	measure HospitalRequestedPacks = SUM(fact_demand[requested_quantity_packs])
+		formatString: 0
+		lineageTag: 722258b3-16e0-4102-a1da-73ac3154deb6
+
+	measure HospitalApprovedPacks = SUM(fact_demand[approved_quantity_packs])
+		formatString: 0
+		lineageTag: c708769c-daef-456d-a760-ccecc2d5fc02
+
+	measure HospitalReceivedPacks = SUM(fact_demand[received_quantity_packs])
+		formatString: 0
+		lineageTag: f476cc12-1f99-4773-8aa0-09620b022f84
+
+	measure HospitalConsumedPacks = SUM(fact_demand[consumed_quantity_packs])
+		formatString: 0
+		lineageTag: 20dc0232-d3ad-444b-8a36-0687b9088ab1
+
+	measure HospitalUnfulfilledPacks = SUM(fact_demand[unfulfilled_demand_packs])
+		formatString: 0
+		lineageTag: f0a0884a-e83d-47a9-baad-9a5dae87551a
+
+	measure HospitalFillRatePct = DIVIDE([HospitalConsumedPacks], [HospitalRequestedPacks], 0)
+		lineageTag: 40b544e0-f6be-486f-822a-6b427423a2e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HospitalStockoutDays = SUM(fact_demand[stockout_days])
+		formatString: 0
+		lineageTag: 1f3c3a4b-96bd-4dd8-a8a4-de5c199fa519
+
+	measure ForecastAccuracyPct = ```
+			
+			    VAR AbsVariance =
+			        SUMX(
+			            fact_demand,
+			            ABS(fact_demand[forecast_demand_packs] - fact_demand[consumed_quantity_packs])
+			        )
+			    VAR TotalConsumed = [HospitalConsumedPacks]
+			    RETURN 1 - DIVIDE(AbsVariance, TotalConsumed, 1)
+			```
+		lineageTag: 3fa6440f-9a7f-4670-9dc3-a0bd0811fea6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AvailableQuantityPacks_Snapshot = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN CALCULATE(SUM(fact_inventory[available_quantity_packs]), dim_date[full_date] = LatestDate)
+			```
+		formatString: 0
+		lineageTag: 7e3b1f0c-2d18-423f-9a57-0b22b4d35a9a
+
+	measure ReservedQuantityPacks_Snapshot = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN CALCULATE(SUM(fact_inventory[reserved_quantity_packs]), dim_date[full_date] = LatestDate)
+			```
+		formatString: 0
+		lineageTag: 6e015bcd-01c5-47fc-ade9-896a703c9bae
+
+	measure TotalInventoryPacks_Snapshot = ```
+			
+			    [AvailableQuantityPacks_Snapshot] + [ReservedQuantityPacks_Snapshot]
+			```
+		formatString: 0
+		lineageTag: 408006f5-e829-4600-8aa8-5bc421f71138
+
+	measure ReceivedQuantityPacks_Flow = SUM(fact_inventory[received_quantity_packs])
+		formatString: 0
+		lineageTag: 1a779798-4667-4305-a3ac-0567f6e49c3c
+
+	measure ShippedQuantityPacks_Flow = SUM(fact_inventory[shipped_quantity_packs])
+		formatString: 0
+		lineageTag: 124ce8c0-a652-4f9a-9ad4-f356b3c57a22
+
+	measure AvgDaysToExpiry_Snapshot = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN CALCULATE(AVERAGE(fact_inventory[days_to_expiry]), dim_date[full_date] = LatestDate)
+			```
+		lineageTag: 2f7ffa43-a8b2-4e8d-948a-228cc9853963
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FEFOComplianceRatePct = AVERAGE(fact_inventory[fefo_compliance_flag])
+		lineageTag: 958b0e08-3a64-4d48-a2f0-b2c2676070e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure StockoutFlagRatePct = AVERAGE(fact_inventory[stockout_flag])
+		lineageTag: b2d9e5da-2e22-4ba5-9530-572459f34276
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure NearExpiryFlagRatePct = AVERAGE(fact_inventory[near_expiry_flag])
+		lineageTag: 2425ae2f-05cd-4387-afb2-dd9f7177af0f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SupplyDemandGapPacks = ```
+			
+			    [AvailableQuantityPacks_Snapshot] - [HospitalUnfulfilledPacks]
+			```
+		formatString: 0
+		lineageTag: cfe80ef0-38fb-440d-ad5f-cb1e95a3ca6f
+
+	measure MonthsOfInventoryCover = ```
+			
+			    VAR MonthlyDemand =
+			        CALCULATE(
+			            AVERAGEX(VALUES(dim_date[month_number]), [HospitalRequestedPacks])
+			        )
+			    RETURN DIVIDE([AvailableQuantityPacks_Snapshot], MonthlyDemand, BLANK())
+			```
+		lineageTag: dcce947d-3072-44e4-ba4f-c9767c4a0d8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AtRiskExpiryPacks_Under30d = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN
+			        CALCULATE(
+			            SUM(fact_inventory[available_quantity_packs]),
+			            fact_inventory[days_to_expiry] <= 30,
+			            dim_date[full_date] = LatestDate
+			        )
+			```
+		formatString: 0
+		lineageTag: 465938c1-3929-4211-8f06-6a5748bfe22a
+
+	measure AtRiskExpiryPacks_31to60d = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN
+			        CALCULATE(
+			            SUM(fact_inventory[available_quantity_packs]),
+			            fact_inventory[days_to_expiry] > 30,
+			            fact_inventory[days_to_expiry] <= 60,
+			            dim_date[full_date] = LatestDate
+			        )
+			```
+		formatString: 0
+		lineageTag: 8bf24510-1845-4209-9132-7df091bcde01
+
+	measure AtRiskExpiryPacks_61to90d = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN
+			        CALCULATE(
+			            SUM(fact_inventory[available_quantity_packs]),
+			            fact_inventory[days_to_expiry] > 60,
+			            fact_inventory[days_to_expiry] <= 90,
+			            dim_date[full_date] = LatestDate
+			        )
+			```
+		formatString: 0
+		lineageTag: 9cf24510-1845-4209-9132-7df091bcde02
+
+	measure AtRiskExpiryPacks_31to90d = ```
+			
+			    [AtRiskExpiryPacks_31to60d] + [AtRiskExpiryPacks_61to90d]
+			```
+		formatString: 0
+		lineageTag: f4605f30-9325-4927-8895-5928af9bbaf2
+
+	measure AtRiskExpiryPacks_Over90d = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN
+			        CALCULATE(
+			            SUM(fact_inventory[available_quantity_packs]),
+			            fact_inventory[days_to_expiry] > 90,
+			            dim_date[full_date] = LatestDate
+			        )
+			```
+		formatString: 0
+		lineageTag: acf24510-1845-4209-9132-7df091bcde03
+
+	measure AtRiskExpiryValue_COGS_USD = ```
+			
+			    VAR LatestDate = IF(ISFILTERED(dim_date), MAX(dim_date[full_date]), [DefaultEvaluationDate])
+			    RETURN
+			        CALCULATE(
+			            SUMX(
+			                fact_inventory,
+			                fact_inventory[available_quantity_packs] * RELATED(dim_medicine[unit_manufacturing_cost_usd])
+			            ),
+			            fact_inventory[days_to_expiry] <= 30,
+			            dim_date[full_date] = LatestDate
+			        )
+			```
+		lineageTag: c06b8a97-347b-4052-a620-a6914c0cc0d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Audit_CommercialUnitsSold = CALCULATE([CommercialUnitsSold], REMOVEFILTERS())
+		formatString: 0
+		lineageTag: bcf24510-1845-4209-9132-7df091bcde04
+
+	measure Audit_HospitalConsumedPacks = CALCULATE([HospitalConsumedPacks], REMOVEFILTERS())
+		formatString: 0
+		lineageTag: ccf24510-1845-4209-9132-7df091bcde05
+
+	measure Audit_NetSalesUSD = CALCULATE([NetSalesUSD], REMOVEFILTERS())
+		formatString: \$#,##0.00;(\$#,##0.00);\$#,##0.00
+		lineageTag: dcf24510-1845-4209-9132-7df091bcde06
+
+	measure Audit_FEFOComplianceRatePct = CALCULATE([FEFOComplianceRatePct], REMOVEFILTERS())
+		formatString: 0.0%
+		lineageTag: ecf24510-1845-4209-9132-7df091bcde07
+
+	measure Audit_Status_Units = IF(ABS([Audit_CommercialUnitsSold] - 594774) <= 1, "PASS (Target: 594,774)", "FAIL")
+		lineageTag: fcf24510-1845-4209-9132-7df091bcde08
+
+	measure Audit_Status_Demand = IF(ABS([Audit_HospitalConsumedPacks] - 5649506) <= 1, "PASS (Target: 5,649,506)", "FAIL")
+		lineageTag: 0df24510-1845-4209-9132-7df091bcde09
+
+	measure Audit_Status_Sales = IF(ABS([Audit_NetSalesUSD] - 5971058.76) <= 0.05, "PASS (Target: $5,971,058.76)", "FAIL")
+		lineageTag: 1df24510-1845-4209-9132-7df091bcde10
+
+	measure Audit_Status_FEFO = IF(ABS([Audit_FEFOComplianceRatePct] - 0.96429) <= 0.005, "PASS (Target: 96.4%)", "FAIL")
+		lineageTag: 2df24510-1845-4209-9132-7df091bcde11
+
+	measure SalesToDemandRatio = ```
+			
+			    DIVIDE([CommercialUnitsSold_PureRetail], [HospitalConsumedPacks], BLANK())
+			```
+		lineageTag: ae0e19cd-21be-441a-9724-92b5154c685b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DefaultEvaluationDate = ```
+			
+			    VAR MaxDataDate = CALCULATE(MAX(fact_pharm_sales[date_key]), ALL(fact_pharm_sales))
+			    VAR YearNum = INT(MaxDataDate / 10000)
+			    VAR MonthNum = INT(MOD(MaxDataDate, 10000) / 100)
+			    VAR DayNum = MOD(MaxDataDate, 100)
+			    RETURN DATE(YearNum, MonthNum, DayNum)
+			```
+		formatString: General Date
+		lineageTag: 11429f84-f4dd-4c5b-be7e-b107c5b46b0d
+
+	measure NetSalesUSD_PriorPeriod = ```
+			
+			    CALCULATE([NetSalesUSD], DATEADD(dim_date[full_date], -1, MONTH))
+			```
+		lineageTag: ee89e61d-a493-402d-8475-94962425ea38
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure NetSalesUSD_MoM_VariancePct = ```
+			
+			    VAR CurrentVal = [NetSalesUSD]
+			    VAR PriorVal = [NetSalesUSD_PriorPeriod]
+			    RETURN DIVIDE(CurrentVal - PriorVal, PriorVal, 0)
+			```
+		lineageTag: 9015c612-ac00-4a2e-a715-1703a8272cce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HospitalFillRatePct_PriorPeriod = ```
+			
+			    CALCULATE([HospitalFillRatePct], DATEADD(dim_date[full_date], -1, MONTH))
+			```
+		lineageTag: d5ae1a56-03ea-4ebb-98fc-f8e5b1cd092a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HospitalFillRatePct_MoM_Delta = ```
+			
+			    [HospitalFillRatePct] - [HospitalFillRatePct_PriorPeriod]
+			```
+		lineageTag: c68dd88a-ff40-4394-afcd-8d037d44e3ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HospitalUnfulfilledPacks_PriorPeriod = ```
+			
+			    CALCULATE([HospitalUnfulfilledPacks], DATEADD(dim_date[full_date], -1, MONTH))
+			```
+		formatString: 0
+		lineageTag: 5ebc80de-c48d-43e2-a917-ef3f7331e51e
+
+	measure HospitalUnfulfilled_MoM_VariancePct = ```
+			
+			    VAR CurrentVal = [HospitalUnfulfilledPacks]
+			    VAR PriorVal = [HospitalUnfulfilledPacks_PriorPeriod]
+			    RETURN DIVIDE(CurrentVal - PriorVal, PriorVal, 0)
+			```
+		lineageTag: b1f42e0b-56f2-4e94-8f65-a1970a987fe8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ExecutiveHeadlineInsight_Text = ```
+			
+			    VAR FillRate = [HospitalFillRatePct]
+			    VAR Unfulfilled = [HospitalUnfulfilledPacks]
+			    VAR ExpiryExposure = [AtRiskExpiryValue_COGS_USD]
+			    VAR FEFO = [FEFOComplianceRatePct]
+			    RETURN
+			        "NETWORK STATUS: Overall clinical hospital fill rate is " & FORMAT(FillRate, "0.0%") &
+			        " with " & FORMAT(Unfulfilled, "#,##0") & " packs unfulfilled. " &
+			        "Cold-chain FEFO compliance is operating at " & FORMAT(FEFO, "0.0%") & ". " &
+			        "Immediate financial value at risk from batches expiring within 30 days is " & FORMAT(ExpiryExposure, "$#,##0") & "."
+			```
+		lineageTag: a4f8236b-12a0-4364-90af-ac78dbb21d4c
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 4fa3f346-6499-41aa-a168-287ea8ac69fb
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

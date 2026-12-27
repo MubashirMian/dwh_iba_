@@ -1,0 +1,59 @@
+relationship 0b34b998-efec-404c-9dfc-6d92484f4772
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_medicine.effective_start_date
+	toColumn: LocalDateTable_a9c17b5c-efbc-4b73-b6a1-3325a2ce8192.Date
+
+relationship e5e179da-8046-45e2-b890-b937a485d3a7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_medicine.effective_end_date
+	toColumn: LocalDateTable_3888bc36-2472-4996-a234-3caa0d28c338.Date
+
+relationship 0f8198a2-1612-4db1-9187-88b158685097
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_inventory.batch_expiry_date
+	toColumn: LocalDateTable_a440fffa-4b57-4ed7-98cc-8c03ba49e9e2.Date
+
+relationship AutoDetected_f87a923c-d049-485a-b5d7-d27c5b019b34
+	fromColumn: fact_pharm_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_56a835b1-ba56-4229-a069-25671570aaaa
+	fromColumn: fact_demand.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_bb665a98-6538-4674-8f04-ef094ae8ce6a
+	fromColumn: fact_inventory.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_91e91953-f595-4084-9361-ca0d5b805607
+	fromColumn: fact_pharm_sales.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship AutoDetected_b7316c4e-2649-46a3-9886-f0db1bee42f4
+	fromColumn: fact_demand.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship AutoDetected_ea87161e-3dde-480d-860f-11fed6488ea3
+	fromColumn: fact_inventory.medicine_sk
+	toColumn: dim_medicine.medicine_sk
+
+relationship AutoDetected_7eb1408d-ac42-473e-bc3c-27572ebedabd
+	fromColumn: fact_pharm_sales.facility_sk
+	toColumn: dim_facility.facility_sk
+
+relationship AutoDetected_8dcbacb1-e2e4-4fa2-93ce-62290a69b610
+	fromColumn: fact_demand.facility_sk
+	toColumn: dim_facility.facility_sk
+
+relationship AutoDetected_a631d1cc-f765-4045-8c31-2fe10734dbbe
+	fromColumn: fact_pharm_sales.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship AutoDetected_0753cc52-048d-4f00-b8fb-c08351add16c
+	fromColumn: fact_inventory.warehouse_sk
+	toColumn: dim_warehouse.warehouse_sk
+
+relationship AutoDetected_748d20ae-39d0-49c6-b32a-40c10cbcce90
+	fromColumn: fact_pharm_sales.sales_profile_sk
+	toColumn: dim_sales_profile.sales_profile_sk
+
